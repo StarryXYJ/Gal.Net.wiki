@@ -26,7 +26,7 @@ Editor 要求显式且唯一的 Entry 根节点，无效图不会被样例图替
 
 Editor 内容历史采用项目单栈，不随 Dock/Inspector 焦点切换；设置页首先接入显式草稿提交。GUI 的 `ProjectContentSession` 统一捕获并发布 Graph、Group 与完整设置，以实际内容与保存基线判断 dirty，后续编辑不被异步保存误标为已保存。关闭提供保存全部/放弃未保存内容/取消。作者文件事务的 manifest/备份与周期作者快照位于 `.galnet/editor/`，补偿失败禁止继续写入。Graph 基本操作由项目数据编辑记录承担，页面按文档事件同步投影；Group 创建/删除复用 Working/Saved 结构计划。分支/条目旧记录和完整 Group 草稿继续按后续阶段迁移，见 [Graph 基础编辑](Spec-Editor-Graph)；当前语义及边界见 [Editor 项目历史与保存](Spec-Editor-History-And-Save)。
 
-CLI 只做参数、结果协议和退出码适配；Shared 提供原始查询、无写回校验、定向编译、严格编辑/保存、项目/Group 生命周期服务。原始访问保留未知内容，不依赖 entry DLL；有语义的操作使用项目 Contracts DLL，不回退内置。Editor 的 ProjectSchemaSession、catalog 及文档消费者由项目 scope 持有。不提供项目目录删除功能；最近项目列表仅支持移除记录。当前接口及范围见 [CLI README](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/src/Editor/GalNet.Editor.Headless/README.md)。
+CLI 只做参数、结果协议和退出码适配；Shared 提供原始查询、无写回校验、定向编译、严格编辑/保存、项目/Group 生命周期服务。原始访问保留未知内容，不依赖 entry DLL；有语义的操作使用项目 Contracts DLL，不回退内置。Editor 的 ProjectSchemaSession、catalog 及文档消费者由项目 scope 持有。不提供项目目录删除功能；最近项目列表仅支持移除记录。当前接口及范围见 [CLI README](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/src/Editor/GalNet.Editor.Headless/README.md)。
 
 `EditorAssetManager`、`AssetCatalogService` 与 `GameExportService` 共享 Editor 组合根的 catalog。导出把 Graph/Group 与资源写入基础/剧情 PAK，把内部 JSON 和内置文本分别封装为 game.pak、localization.pak，再将本体装入 `.galpak`；安装目录的 I18n 仅作为外置翻译入口。
 
@@ -42,4 +42,4 @@ Editor 扩展 registry 通过非泛型 `IDockPanelContribution` 和 `IInspectorC
 
 [文档首页](Home) · [上级：技术规范](Spec)
 
-由 [spec/editor/README.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/spec/editor/README.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [spec/editor/README.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/editor/README.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

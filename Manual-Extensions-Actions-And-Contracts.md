@@ -76,4 +76,4 @@ Sample 的调试定位不会自动允许 `custom.invoke`：单个 wire ID 背后
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/actions-and-contracts.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/manual/extensions/actions-and-contracts.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [manual/extensions/actions-and-contracts.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/extensions/actions-and-contracts.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

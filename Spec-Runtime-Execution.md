@@ -170,4 +170,4 @@ Engine 保持唯一执行门禁、运行取消和终态通知。ActivePrimitiveR
 
 [文档首页](Home) · [上级：运行时规范](Spec-Runtime)
 
-由 [spec/runtime/execution.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/spec/runtime/execution.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [spec/runtime/execution.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/runtime/execution.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

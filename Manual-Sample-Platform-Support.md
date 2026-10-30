@@ -13,12 +13,12 @@
 | 桌面手柄 | SDL3 后端已有 Windows/WSLg 自动化与虚拟设备验证；真实手柄及其他平台验收仍需完成，缺库时应保留键鼠能力 |
 | NativeAOT | Headless 引擎闭包已有验证；不能据此声称完整 Avalonia 玩家、视频后端或 iOS 已完成 NativeAOT |
 
-构建跨平台应用先阅读 [CrossPlatform 工程说明](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/src/Samples/GalNet.Sample.CrossPlatform/README.md)和[后端接入](Manual-Extensions-Media-And-Platform-Backends)。平台项目拥有可写目录、生命周期和原生部署策略；跨平台共享 UI 不承担所有系统适配。
+构建跨平台应用先阅读 [CrossPlatform 工程说明](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/src/Samples/GalNet.Sample.CrossPlatform/README.md)和[后端接入](Manual-Extensions-Media-And-Platform-Backends)。平台项目拥有可写目录、生命周期和原生部署策略；跨平台共享 UI 不承担所有系统适配。
 
-维护本页时应以对应构建、实跑或验收证据为准。历史证据及剩余矩阵见[跨平台 feature](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/features/F-20261029-05-cross-platform-applications/progress-summary.md)，不能把旧候选自动当作包含最新源码变更。
+维护本页时应以对应构建、实跑或验收证据为准。历史证据及剩余矩阵见[跨平台 feature](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261029-05-cross-platform-applications/progress-summary.md)，不能把旧候选自动当作包含最新源码变更。
 
 ---
 
 [文档首页](Home) · [上级：Sample 使用](Manual-Sample)
 
-由 [manual/sample/platform-support.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/manual/sample/platform-support.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [manual/sample/platform-support.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/sample/platform-support.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

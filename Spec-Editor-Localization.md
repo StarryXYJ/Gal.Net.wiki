@@ -167,10 +167,10 @@ projectId 来自 Graph/localization-authoring.json 的 exchangeProjectId，不�
 
 自定义 DTO 在 string/string? 成员上使用 [LocalizedText] 或 [CharacterReference]，生成/手工 schema 应保留 FieldDescriptor.Semantic；嵌套 DTO 和列表使用同一 walker。标记不改变 ValueCodec 的字符串契约，也不执行自定义游戏模块。自定义运行指令收到的仍是 key，须自行调用 ITextResolver；无标记字符串不被猜测或替换。接入示例见 [使用说明](Manual-Editor-Localization)。
 
-操作步骤见 [游戏本地化使用说明](Manual-Editor-Localization)。实现与验证记录见 [阶段计划](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/features/F-20261019-01-editor-game-localization/phase-plan.md)、[P6](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/features/F-20261019-01-editor-game-localization/phase-6.md) 和 [实现总结](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/features/F-20261019-01-editor-game-localization/summary.md)。
+操作步骤见 [游戏本地化使用说明](Manual-Editor-Localization)。实现与验证记录见 [阶段计划](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261019-01-editor-game-localization/phase-plan.md)、[P6](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261019-01-editor-game-localization/phase-6.md) 和 [实现总结](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261019-01-editor-game-localization/summary.md)。
 
 ---
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/localization.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/spec/editor/localization.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [spec/editor/localization.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/editor/localization.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

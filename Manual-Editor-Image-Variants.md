@@ -51,7 +51,7 @@
 - `Assets/Variants/xy.variants`：五张 `xy_表情.png` 立绘和一张复用 wink 图片的 `solo.png`。选择 shy → 第一维 solo 时削减显示 solo，再切回 xy 恢复 shy；Reduced 对话处可存读档。
 - `Assets/Variants/classroom.variants`：两张原有 classroom 背景，按 `scene_mode_focus` 命名。选择 speech 时缺少 empty 组合，显示显式默认背景；再选择 teacher 显示讲台背景。Default 对话处可存读档。
 
-隐藏再显示会恢复默认选择；后续 wink 切换发生在既有立绘循环动画期间。详细检查点、资源 ID 和构建命令见 [示例说明](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/GameTestCase/README.md#image-variants-walkthrough)。
+隐藏再显示会恢复默认选择；后续 wink 切换发生在既有立绘循环动画期间。详细检查点、资源 ID 和构建命令见 [示例说明](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/GameTestCase/README.md#image-variants-walkthrough)。
 
 标准导出包将图集编译定义与图片一起放入 PAK，运行不需要原始图片目录或作者 `.variants` 文件。自定义宿主需在创建执行模块前注册 decoder、准备图集 catalog，并传入 `AddBuiltins(imageVariants: ...)`。
 
@@ -59,4 +59,4 @@
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/image-variants.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/manual/editor/image-variants.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [manual/editor/image-variants.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/editor/image-variants.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

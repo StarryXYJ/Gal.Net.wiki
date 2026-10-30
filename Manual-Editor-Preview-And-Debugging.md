@@ -29,4 +29,4 @@ Editor 的旧内嵌 Preview 已移除，游戏测试统一使用本页的外部�
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/preview-and-debugging.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/manual/editor/preview-and-debugging.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [manual/editor/preview-and-debugging.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/editor/preview-and-debugging.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

@@ -55,4 +55,4 @@ git -C wiki push
 
 [文档首页](Home) · [上级：项目开发](Manual-Development)
 
-由 [manual/development/documentation.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/manual/development/documentation.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [manual/development/documentation.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/development/documentation.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

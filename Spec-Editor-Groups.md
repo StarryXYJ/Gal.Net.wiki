@@ -187,4 +187,4 @@ Problems 的旧检查结果不再展示为活动问题，自动检查期间显�
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/groups.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/spec/editor/groups.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [spec/editor/groups.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/editor/groups.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。

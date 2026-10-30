@@ -36,10 +36,10 @@ dotnet build src/Samples/GalNet.Sample.Avalonia -c Release -p:EnableGameDebuggin
 - 主题的普通页面映射完整，`GamePage` 布局可在目标分辨率和输入方式下工作。
 - 退出、切换项目和读档均由会话链路释放旧的 presentation、媒体与资源。
 
-主题的可复制示例在[Themes README](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/src/Presentation/GalNet.Avalonia.Themes/README.md)；运行与页面的精确约束见[Avalonia 游戏页面规范](Spec-Presentation-Game-View)。
+主题的可复制示例在[Themes README](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/src/Presentation/GalNet.Avalonia.Themes/README.md)；运行与页面的精确约束见[Avalonia 游戏页面规范](Spec-Presentation-Game-View)。
 
 ---
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/customize-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/291313bdfdec3c6bca6c1b99774bcb19c92adf52/docs/manual/extensions/customize-sample.md) 生成。来源提交 `291313bdfdec`；请在主仓库修改正文。
+由 [manual/extensions/customize-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/extensions/customize-sample.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
