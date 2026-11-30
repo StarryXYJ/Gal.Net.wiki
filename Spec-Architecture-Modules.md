@@ -11,14 +11,14 @@ Diagnostics ────────────── 可选 Benchmark 构建�
 Contracts.Builtins ──────── 内置场景/音频/Gallery/差分图片契约、默认资源、纯算法与 schema
 Presentation.Abstractions ─ 执行注册/恢复组合、presenter 与平台无关应用契约
 GameHost ───────────────── 游戏会话、内容聚合、运行生命周期、玩家持久化与偏好规则
-Avalonia.GameHost ───────── 默认 Avalonia 会话、展示组合、设置 UI 和平台适配
+Avalonia.GameHost ───────── 默认 Avalonia 会话、玩家宿主/启动视图、展示组合、设置 UI 和平台适配
 Media.Audio ─────────────── 跨平台 PCM 混音与 DSP
 Media.Miniaudio ──────────── 原生设备与流式解码适配（当前实机验证 Windows x64）
 Media.LibVlc ────────────── 视频/Gallery/Editor 共用的原生初始化、配置与独立媒体会话工厂
 Runtime ────────────────── Graph、Compiled Group、Engine、存档状态与宿主端口
 Assets ─────────────────── Local/PAK provider、Archive、AssetManager
 Storage.FileSystem ─────── 项目/安装内容、保存、变量与进度实现
-Avalonia.GameView ──────── 共享页面、导航、Gallery page registry、呈现
+Avalonia.GameView ──────── 稳定承载控件、导航、Gallery registry、呈现/媒体状态
 Editor.Shared ──────────── 项目读写、命令、导出
 Editor / Samples ───────── 组合根与平台宿主
 ```
@@ -66,10 +66,10 @@ flowchart TB
 ```text
 src/
   Shared/          Core、Contracts.Builtins、Runtime、Assets、Presentation.Abstractions、Primitives.Builtins、GameHost、Diagnostics
-  Presentation/    Avalonia.Controls、Avalonia.Rendering、Avalonia.GameView、Avalonia.Themes、Avalonia.GameHost
+  Presentation/    Avalonia.Controls、Avalonia.Rendering、Avalonia.GameView、Avalonia.Themes、Avalonia.GameHost、Avalonia.Debugging（可选）
   Infrastructure/  Storage.FileSystem、Media.Audio、Media.Miniaudio、Media.LibVlc、Input.Sdl3
   Editor/          Editor.Abstraction、Editor.Shared、Editor、Editor.Headless
-  Samples/         Sample.Contracts、Sample.Player、Sample.Avalonia、Sample.Headless、Sample.CrossPlatform
+  Samples/         Sample.Contracts、Sample.Headless、Sample.CrossPlatform
 ```
 
 物理分组用于表达查找和所有权，不改变程序集名称、根命名空间或依赖方向。新增生产项目应放入与其职责一致的分组，并同步 `GalNet.slnx`；测试项目统一位于 `test/<Assembly>.Tests`。
@@ -100,6 +100,8 @@ Integration 测试只承载必须联合多个外层实现的场景；单一生�
 
 - 不让 Core、Runtime 或 Editor.Shared 反向引用具体 Avalonia 实现。
 - `GalNet.Architecture.Tests/ProjectDependencyTests` 检查内层与共享项目、测试项目的直接依赖 allowlist，禁止测试项目互相引用，并要求 `GalNet.Storage.Abstractions` 项目及引用保持不存在；依赖边界变化必须同步更新本页和受影响模块规范。
+- 通用玩家的 GameHost/GameView/Storage 生产依赖图不得包含 Sample（包括 Sample.Contracts）或循环引用；页面、应用样式、契约和启动路径由唯一 Sample 应用项目的 `SampleCustomization` 配置。必要平台外壳独立保留；配色库不依赖 GameView、控件库或项目契约。
+- 可选 `GalNet.Avalonia.Debugging` 向下依赖 `Avalonia.GameHost` 和 `GalNet.Debugging`，承载通用调试命令、快照、日志/UI 与外部会话适配；普通 GameHost/GameView 不反向引用调试模块。项目 replay 策略和平台重启/打开目录动作由宿主提供；玩家版通过条件工程引用排除调试实现与资源。
 - 内容、保存、玩家变量、变量桥接和进度协议由 Runtime 拥有；资源访问协议由 Core.Assets 拥有；Editor 设置和退出协议由 Editor.Abstraction 拥有。
 - `ISaveService` 只提供异步、可取消的 I/O API，保存请求统一使用 `SaveRequest` 携带 snapshot 与可选展示 metadata。
 - Provider 不管理解码对象或引用计数；页面/媒体实现不理解目录与 PAK 布局。
@@ -128,4 +130,4 @@ GameContent、GameContentLoadOptions 和 GameLocalizationContent 属于 GameHost
 
 [文档首页](Home) · [上级：架构设计](Spec-Architecture)
 
-由 [spec/architecture/modules.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/architecture/modules.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [spec/architecture/modules.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/architecture/modules.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

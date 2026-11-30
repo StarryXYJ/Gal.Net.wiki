@@ -14,7 +14,7 @@
 
 - `GameEngine` 是唯一的剧情推进器；UI 不自行推进、跳过 batch 或推断 Engine 终态。
 - primitive 先在 `GameState.Update` 提交可存档事实，再通知 presenter。读档后的展示由注册的恢复处理器和 `StateRestoreSession` 重建。
-- `GameSnapshot` 当前版本为 5；不要序列化 UI、Task、取消源、播放器 identity 或媒体时间轴。
+- `GameSnapshot` 当前版本为 6；不要序列化 UI、Task、取消源、播放器 identity 或媒体时间轴。
 - 音频平台实现通过 `GalNet.Contracts.Builtins.Audio.IAudioPlaybackHost` 组合；同一逻辑轨道的队列和状态仍由 `AudioRuntime` 管理。
 - 新的自定义 primitive 需要同时提供 schema、执行注册、参数/恢复验证和覆盖其生命周期的测试。
 
@@ -82,7 +82,7 @@ var view = registration.AddBuiltinImplementations(projectCatalog,
 
 `ProjectSchemas.Configurations` 可返回 `ProjectConfigurationSchema`；未声明时为空。通过 `ConfigurationSection<MyOptions>` 为普通 DTO 显式提供 FieldDescriptor。配置统一使用标准 JSON 序列化和属性 converter，不另设生成 DTO 编解码入口。版本默认为 1，领域校验可通过声明时的委托提供。
 
-通过 `content.Configuration.Read(section)` 取得独立 DTO，修改后用 `content.Configuration.Set(section, options)` 发布；读取缺省配置不会写文件。运行模块继续接收由 DTO 投影的小配置。Storage 加载通过 `GameContentLoadOptions.Configurations` 显式选择 schema，并通过 `SelectDefaultCulture` 提供文化代码。默认 Sample 的共享组合见 SamplePlayerServices.CreateHostOptions（桌面 SampleCustomization 提供适配），默认字段定义见 DefaultProjectConfiguration；它们是可选示例，不由 Core/Runtime 自动选择。项目设置窗口按声明生成通用字段表单，复合值使用共享 JSON 编辑器；应用或保存全部时验证整份候选，一次提交可撤销的配置变更。未知数据保留，默认模型的语言声明继续在 I18n 面板维护。调试沿外部宿主路径进行。
+通过 `content.Configuration.Read(section)` 取得独立 DTO，修改后用 `content.Configuration.Set(section, options)` 发布；读取缺省配置不会写文件。运行模块继续接收由 DTO 投影的小配置。Storage 加载通过 `GameContentLoadOptions.Configurations` 显式选择 schema，并通过 `SelectDefaultCulture` 提供文化代码。默认 Sample 的组合见各自主项目的 SampleCustomization.CreateHostOptions，默认字段定义见 DefaultProjectConfiguration；它们是可选示例，不由 Core/Runtime 自动选择。项目设置窗口按声明生成通用字段表单，复合值使用共享 JSON 编辑器；应用或保存全部时验证整份候选，一次提交可撤销的配置变更。未知数据保留，默认模型的语言声明继续在 I18n 面板维护。调试沿外部宿主路径进行。
 
 CLI 可用 `execute <project> <patch.json>` 修改已声明的 section。例如：
 
@@ -96,7 +96,7 @@ CLI 可用 `execute <project> <patch.json>` 修改已声明的 section。例如�
 
 ## 验证清单
 
-最小自有分发器执行/恢复见 [ExecutionBoundaryTests](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/test/GalNet.Runtime.Tests/Engine/ExecutionBoundaryTests.cs)。自有 DTO 同时控制自动推进、实际文本呈现和 ambience 音量的组合验证见 [ProjectConfigurationCompositionTests](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/test/GalNet.IntegrationTests/ProjectConfigurationCompositionTests.cs)；自定义配置的保存/导出/安装链路另由 Editor 表单与安装测试覆盖。Sample 继续作为三个默认音频 Bus的完整接入示例。
+最小自有分发器执行/恢复见 [ExecutionBoundaryTests](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/test/GalNet.Runtime.Tests/Engine/ExecutionBoundaryTests.cs)。自有 DTO 同时控制自动推进、实际文本呈现和 ambience 音量的组合验证见 [ProjectConfigurationCompositionTests](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/test/GalNet.IntegrationTests/ProjectConfigurationCompositionTests.cs)；自定义配置的保存/导出/安装链路另由 Editor 表单与安装测试覆盖。Sample 继续作为三个默认音频 Bus的完整接入示例。
 
 - 只含自定义 schema/执行的最小内容可编译和运行，缺失执行会明确失败。
 - 正常推进、Choice、阻塞实例自然完成、停止和重新打开不会并发推进或泄漏旧回调。
@@ -113,4 +113,4 @@ CLI 可用 `execute <project> <patch.json>` 修改已声明的 section。例如�
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/new-presentation-layer.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/extensions/new-presentation-layer.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/extensions/new-presentation-layer.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/extensions/new-presentation-layer.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

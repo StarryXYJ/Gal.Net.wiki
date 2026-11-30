@@ -106,7 +106,7 @@ animation.stop 的播放字段使用共享卡片选择器，显示本地化播�
 
 选择器展示一定存在与可能存在两类候选；不完整分析显示提示，仍允许作者选择可能目标。控件自行管理展示和焦点，字段与 Timeline 各自保存结果；没有统一弹窗调度服务。普通字段确认是一条项目内容历史，候选查询、搜索、取消均不写内容。切换/删除条目、改变写入方参数或相关查询结果、关闭项目后，旧选择不能提交；无关作者修改、名称/语言刷新和保存相同作者内容不使选择失效。相关变化后再撤销不会复活旧选择。
 
-验证记录见 [P6e1](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261015-02-editor-authoring-workspace/phase-6e1.md)、[P6e2b](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261015-02-editor-authoring-workspace/scene-locator-plan.md) 与 [P6e4a](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/features/F-20261015-02-editor-authoring-workspace/phase-6e4.md)。
+验证记录见 [P6e1](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/features/F-20261015-02-editor-authoring-workspace/phase-6e1.md)、[P6e2b](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/features/F-20261015-02-editor-authoring-workspace/scene-locator-plan.md) 与 [P6e4a](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/features/F-20261015-02-editor-authoring-workspace/phase-6e4.md)。
 
 ## 作者关系与引用诊断
 
@@ -116,7 +116,9 @@ Editor.Shared 的 `SceneAuthoringSemantics` 集中声明内置 Entry 的输出�
 
 `SceneReferenceAnalysis` 在实际引用位置调用场景分析，分别报告缺少目标、仅可能存在、无法完整判断和不可达；未知类型、关系结构及预算不足单独报告覆盖不完整。索引遍历有 10,000 步预算和八层 Timeline 嵌套保护，达到上限保留已知事实并明确标记不完整。Timeline 轨道检查第 0 帧的目标可用性，事件在其执行前位置检查；诊断不是运行期每帧监控。
 
-可选的操作影响报告通过比较前后场景快照得到，既比较剩余引用，也比较可达 Group 的出口状态。因此删除创建者、删除 hide/stop、同名输出的来源变化和跨 Group 后继均能进入影响结果；同批删除的消费者不作为外部断引报告。未知内容或分析不足不能被解释为没有影响。报告按需计算，Group 页面直接提交操作，不显示影响确认；Problems 从当前作者快照自动刷新引用警告，不要求先执行检查。场景推断警告不替代严格编译/构建的数据校验。
+Problems 不展示目标仅可能存在的诊断；确定缺少目标时显示错误，无法完整判断及分析覆盖不足仍显示警告。此规则也适用于 Timeline 引用。存在性分析及操作影响报告不因展示级别变化而改变，场景诊断不作为编译门禁。
+
+可选的操作影响报告通过比较前后场景快照得到，既比较剩余引用，也比较可达 Group 的出口状态。因此删除创建者、删除 hide/stop、同名输出的来源变化和跨 Group 后继均能进入影响结果；同批删除的消费者不作为外部断引报告。未知内容或分析不足不能被解释为没有影响。报告按需计算，Group 页面直接提交操作，不显示影响确认；Problems 从当前作者快照自动刷新引用诊断，不要求先执行检查。场景推断诊断不替代严格编译/构建的数据校验。
 
 普通托管查询根据作者提交范围捕获不可变 Group 快照；已知 Entry 编辑只克隆受影响 Group，不在每次查询/IsCurrent 时序列化全项目。结构/未知范围和外部重载完整捕获，绕过作者服务直接修改 DTO 的调用必须显式通知文档服务。没有 journal 的独立查询保留快照比较回退。
 
@@ -138,8 +140,11 @@ apply 创建/更新精确键；stop 删除单个精确键，all 显式清空一�
 
 选择提交检查位置、结果版本和写入方上下文；相关修改使旧候选失效，撤销不会复活旧选择。更换更新目标时清空原参数 patch，避免把另一算法的参数带入新目标；参数字段的草稿随所选目标/实例/类型变化失效。该扩展未新增 Timeline 音频事件或音频参数动画。
 
+
+演出库的新增单 Timeline 预设沿用终态展开分析，dialogue.emphasis/preset.emphasis 展开后的强调 Timeline 也进入同一分析。text.card/audio.duck 为场景对象中立条目。Timeline 音频事件更新独立的 AudioEffects 候选，非阻塞时间线按前后状态合并，不能把尚未触发的音效视为一定存在。Mask 参数分析使用项目 shader metadata，参与本地化与资源扫描；Parallax 的显式目标数组提供结构 schema。
+
 ---
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/scene-targets.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/editor/scene-targets.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [spec/editor/scene-targets.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/editor/scene-targets.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

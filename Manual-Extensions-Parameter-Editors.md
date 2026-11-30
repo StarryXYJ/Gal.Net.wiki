@@ -2,7 +2,7 @@
 
 ## 注册 DTO 参数控件
 
-共享 UI 构建位于 GalNet.Avalonia.Controls 项目，命名空间为 GalNet.Game.Controls.Forms。共享玩家的 SamplePlayerServices.CreateFieldEditors 是组合入口，桌面 SampleCustomization 转发到它：先 CreateDefault，再 RegisterDto<T>、RegisterMember<T> 或 RegisterDefault<T>；内置已有类型用 ReplaceDefault<T>，最后 Freeze。每个工厂返回新的 FieldEditorLease，不能重用已挂载 Control。
+共享 UI 构建位于 GalNet.Avalonia.Controls 项目，命名空间为 GalNet.Game.Controls.Forms。Sample 主项目的 SampleCustomization.CreateFieldEditors 是组合入口：先 CreateDefault，再 RegisterDto<T>、RegisterMember<T> 或 RegisterDefault<T>；内置已有类型用 ReplaceDefault<T>，最后 Freeze。每个工厂返回新的 FieldEditorLease，不能重用已挂载 Control。
 
 ~~~csharp
 var editors = EditorRegistry.CreateDefault();
@@ -102,4 +102,4 @@ Timeline 的轨道、关键帧和事件参数也进入同一遍历；运行 DTO 
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/parameter-editors.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/extensions/parameter-editors.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/extensions/parameter-editors.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/extensions/parameter-editors.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

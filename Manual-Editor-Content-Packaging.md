@@ -39,7 +39,7 @@ Editor 的「导出游戏」提供「Galpak 游戏包」和「内容文件夹」
 
 ## 存档与格式
 
-存档 v5 校验基础构建和准备时已安装的全部剧情包。删除其中任意剧情包都会阻止恢复，即使当时尚未播放到该包。文档封装格式参与 buildId，新旧布局不会误用同一构建存档。旧 galpak v1/v2 与 content v2 安装目录保持读取兼容，旧 GPAK v2 需重新导出；不自动转换旧格式。
+存档 v6 校验基础构建和准备时已安装的全部剧情包。删除其中任意剧情包都会阻止恢复，即使当时尚未播放到该包。文档封装格式参与 buildId，新旧布局不会误用同一构建存档。旧 galpak、content v2 安装目录和 GPAK v2 均需重新导出；不自动转换旧格式。
 
 资源覆盖不改变存档中的逻辑资源 ID。图集替换后，读档会保留差分选择意图，并按当前有效图集重新解析实际图片；移除覆盖后也会重新解析。普通未覆盖图集仍严格校验保存结果与内容是否一致。
 
@@ -51,4 +51,4 @@ Editor 的「导出游戏」提供「Galpak 游戏包」和「内容文件夹」
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/content-packaging.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/editor/content-packaging.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/editor/content-packaging.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/editor/content-packaging.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

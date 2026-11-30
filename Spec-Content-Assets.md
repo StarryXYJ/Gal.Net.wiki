@@ -11,7 +11,8 @@
   "path": "characters/alice.png",
   "filter": "bilinear",
   "compress": "brotli",
-  "gallery": [{ "id": 100, "typeId": "cg", "title": "Alice" }]
+  "displayNameKey": "asset.alice.name",
+  "galleryUnlockId": 100
 }
 ```
 
@@ -19,10 +20,10 @@
 - `type` 是资源类型 ID；组合根通过冻结的 `IResourceTypeCatalog` 将其映射到具体 `AssetMeta` DTO。内置作者资源类型为 `sprite`、`image-variants`、`audio`、`video`、`font`、`effect-program` 和 `data`；`graph`、`group` 用于编译生成的剧情资源。
 - `path` 相对 `Assets/`；provider 会以实际逻辑路径校正缺失或过时的值。
 - 可选字段缺失时使用 DTO 默认值；未知字段保存在 extension data，供 Editor 重写时保留。未知 `type`、无效 JSON、缺失 GUID 或缺失源文件是加载错误，不能静默跳过。
-- `gallery` 是 Gallery 的唯一作者真源。每项使用全局唯一正整数 ID；没有 `sortOrder` 或项目根可编辑 `gallery.json`。
+- `displayNameKey` 和 `galleryUnlockId` 是任意资源都可携带的可选通用 metadata。名称文本位于现有 i18n 来源中；Gallery ID 留空表示不收录，填写时必须为全局唯一正整数，同时决定同分类内的排序。没有独立排序字段。Gallery 只收录该资源类型已在应用 `IGalleryTypeCatalog` 注册的项；未实现类型仍保留这些 metadata。
 
 
-通用 `AssetMeta` 与类型目录协议位于 Core.Assets；`BuiltinResourceTypes`、sprite metadata 及默认 Gallery/ImageVariants 契约位于 Contracts.Builtins。没有专属字段的默认资源共用 AssetMeta，身份由 type ID 决定。Gallery 用可选 ReadGallery/SetGallery 扩展读取、重写 extension data，未知 annotation 字段也保留。
+通用 `AssetMeta` 与类型目录协议位于 Core.Assets；`BuiltinResourceTypes`、sprite metadata 及默认 Gallery/ImageVariants 契约位于 Contracts.Builtins。没有专属字段的默认资源共用 AssetMeta，身份由 type ID 决定。通用名称与鉴赏 ID 随 metadata 通过开发 provider、PAK 和资源查询保留；未知扩展字段继续保留。Group 的作者 `metadata` 位于 Graph 节点，编译时传入对应 group 资源；场景封面的可选 `galleryPreviewAssetId` 位于该扩展信封，聚合后作为 Gallery 的 `previewResourceId`。
 
 资源注册可显式传入 JSON resolver，`AssetMetaCodec` 按注册类型组合源生成元数据并缓存 options；默认实例由注册时的泛型工厂创建，`Add/Replace<TMeta>` 要求公开无参构造函数。内置目录已提供元数据；反射关闭的玩家扩展须注册自己的 context，见 [NativeAOT 手册](Manual-Publishing-Native-Aot)。
 
@@ -30,7 +31,7 @@
 
 资源类型只负责识别、保存、枚举和打包；它不注册 decoder、Editor inspector 或 Avalonia 页面。decoder 以 `(typeId, target CLR type)` 另行注册。
 
-Editor 将原始资源与 sidecar 作为一次项目文件编辑：移动保留 ID 并重定位 path，导入/复制生成新资源 ID，保留 Gallery 内容与 metadata 扩展；Gallery ID 与项目/同批内容冲突时为副本重新分配正整数 ID，type/title 保持原值；无法无损类型化的 metadata 拒绝重写。资源索引刷新只读，不负责补建 sidecar。GUI 操作支持项目历史撤销，CLI 共用事务而不保留 GUI 历史，见 [Editor 项目文件操作](Spec-Editor-Project-And-Files)。
+Editor 将原始资源与 sidecar 作为一次项目文件编辑：移动保留 ID 并重定位 path，导入/复制生成新资源 ID，保留名称 key 与 metadata 扩展；Gallery ID 与项目/同批内容冲突时为副本重新分配正整数 ID；无法无损类型化的 metadata 拒绝重写。资源索引刷新只读，不负责补建 sidecar。GUI 操作支持项目历史撤销，CLI 共用事务而不保留 GUI 历史，见 [Editor 项目文件操作](Spec-Editor-Project-And-Files)。
 
 ## 查询、解码与生命周期
 
@@ -53,7 +54,7 @@ IAssetProvider / IArchive / IGameFile
 | 输入 | 内容 provider | 资源 provider |
 | --- | --- | --- |
 | 开发编译目录 | `ProjectGameContentProvider` 经资源 ID 加载剧情，读取 settings/I18n，并从 Assets metadata 编译 Gallery | `CompiledStoryAssetProvider(Graph/)` + `LocalFileProvider(Assets/)` |
-| 已安装包目录 | `InstalledGameContentProvider` 优先读取 game.pak 内的内容、配置和 Gallery 文档，按资源 ID 加载唯一 Graph；内置文本来自 localization.pak。旧 content v2 散文件目录仅按其明确支持路径加载 | 清单声明的完整基础/剧情 PAK，经 ResourceOverlayProvider 应用独立资源覆盖 |
+| 已安装包目录 | `InstalledGameContentProvider` 读取 game.pak 内的内容、配置和 Gallery 文档，按资源 ID 加载唯一 Graph；内置文本来自 localization.pak。不支持旧 content v2 散文件目录 | 清单声明的完整基础/剧情 PAK，经 ResourceOverlayProvider 应用独立资源覆盖 |
 
 同一宿主在创建内容 provider、资源 provider、Preview 与导出器时必须传入同一对冻结 `IResourceTypeCatalog` / `IGalleryTypeCatalog`。不能在下游入口重新创建 built-in catalog，否则插件注册无法贯穿完整路径。
 
@@ -73,7 +74,7 @@ Group 依赖从编译后 primitive 参数的字段契约收集。`FieldAttribute
 
 数据块可使用 `none`、`deflate`、`gzip` 或 `brotli`；`PakBuilder` 默认选择 Brotli，并会跳过过小数据的压缩。写出按资源 ID 稳定排序，重新计算实际 payload 的 hash，不沿用可能过时的 IGameFile.Hash；控制映射按原 ID 排序，无归档名/时间戳写入。旧 enum PAK 和 v2 格式不受支持，需重新导出。
 
-读取条目时按声明的原始长度限制解压输出，分块检查超出、截断与取消，再校验 SHA-256；不会先按不可信声明分配整块输出。该长度限制不是进程总内存预算。`IArchive` 保留原成员并提供带取消参数的默认重载；默认实现只在委托旧实现前检查取消，实际 I/O/解压过程中是否可取消由具体实现决定。旧无长度 byte[] 解压 API 不因此获得长度上限。
+读取条目时按声明的原始长度限制解压输出，分块检查超出、截断与取消，再校验 SHA-256；不会先按不可信声明分配整块输出。该长度限制不是进程总内存预算。`IArchive` 查询方法统一接受取消令牌；实现须在查询前检查取消，执行 I/O 或解压的实现还须在工作过程中检查。
 
 PAK provider 读取完成后可把新缓冲独占交给内部 `DeserializeOwned`，归档以只读切片复用数据区，调用方不得再修改或复用该缓冲。公开 `Archive.Deserialize(byte[])` 仍隔离调用方输入，防止后续修改破坏已校验快照；这不是公开的可变零拷贝契约。归档当前仍持有单个 PAK 的内存，不代表随机文件读取或整体内存预算已经实现。
 
@@ -153,4 +154,4 @@ Shader 的可选保留 `layerZ` uniform 在 CPU/GPU 图层效果链每次绘制�
 
 [文档首页](Home) · [上级：内容与资源规范](Spec-Content)
 
-由 [spec/content/assets.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/content/assets.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [spec/content/assets.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/content/assets.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

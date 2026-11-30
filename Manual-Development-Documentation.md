@@ -49,10 +49,10 @@ git -C wiki push
 
 `.github/workflows/docs.yml` 在文档相关 PR 中执行检查并生成 Wiki 预览 artifact；master 的相关 push 也运行。配置仓库 secret `DOCS_WIKI_TOKEN`（具备 Wiki 仓库写入权限）后，master 更新可自动发布；手动运行默认只检查，勾选 publish_wiki 才请求发布。PR 不接触发布凭据。
 
-没有正确凭据时仍执行检查并保留预览，明确显示未启用发布。Wiki 克隆/推送由 Git 完成，不通过把 Wiki 当成普通 GitHub API 仓库查询；不能假定默认主仓库 token 能写 Wiki。本次整理按用户选择只在本地提交和生成，远程发布另行进行。
+没有正确凭据时仍执行检查并保留预览，明确显示未启用发布。Wiki 克隆/推送由 Git 完成，不通过把 Wiki 当成普通 GitHub API 仓库查询；不能假定默认主仓库 token 能写 Wiki。需要远程发布时，先确认来源提交已推送，再检查并推送 Wiki 仓库。
 
 ---
 
 [文档首页](Home) · [上级：项目开发](Manual-Development)
 
-由 [manual/development/documentation.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/development/documentation.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/development/documentation.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/development/documentation.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

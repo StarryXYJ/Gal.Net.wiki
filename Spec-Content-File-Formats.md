@@ -19,11 +19,11 @@ Project/
   Output/ Temp/ .galnet/  工作文件，不是游戏内容
 ```
 
-项目根不存在可编辑 `gallery.json`。Gallery 从 `Assets/**/*.meta` 的 `gallery[]` 聚合：类型由宿主代码/插件注册，item ID 为全局唯一正整数，资源 ID 是父 metadata 的 GUID。开发运行在内容加载时聚合一次；发行运行读取 `game.pak` 内导出生成的 `gallery.json`。
+项目根不存在可编辑 `gallery.json`。Gallery 从资源通用 metadata 的可选 `galleryUnlockId` 聚合，包含 Graph 节点编译出的 group metadata：分类按宿主注册的资源类型映射选择，ID 为全局唯一正整数并用于排序，资源名称通过 `displayNameKey` 引用现有 i18n 文本。开发运行在内容加载时聚合一次；发行运行读取 `game.pak` 内导出生成的 `gallery.json`。
 
 `I18n/` 的人物表、文本源与默认语言完整性检查见 [国际化](Spec-Content-Localization)。它是特殊内容，不是资源 provider 输入。
 
-`Contracts/` 不进入 galpak。游戏通过自己的契约项目引用取得同一集合；CLI/Editor 外层加载固定的 `GalNet.Project.Contracts.ProjectSchemas.Modules` 静态只读模块列表。缺少 DLL 时原始查询和结构校验仍可用，语义校验/编译/Editor 打开明确失败。Editor 新建项目会自动部署随程序分发的默认契约，无需用户准备 DLL，也可选择自定义构建目录。CLI 项目创建仍可先生成缺契约骨架；自定义部署方法见 [Sample 契约](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/src/Samples/GalNet.Sample.Contracts/README.md)。项目显示名改名不移动目录，不改变节点/entry ID；整项目删除采用系统回收站。
+`Contracts/` 不进入 galpak。游戏通过自己的契约项目引用取得同一集合；CLI/Editor 外层加载固定的 `GalNet.Project.Contracts.ProjectSchemas.Modules` 静态只读模块列表。缺少 DLL 时原始查询和结构校验仍可用，语义校验/编译/Editor 打开明确失败。Editor 新建项目会自动部署随程序分发的默认契约，无需用户准备 DLL，也可选择自定义构建目录。CLI 项目创建仍可先生成缺契约骨架；自定义部署方法见 [Sample 契约](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/src/Samples/GalNet.Sample.Contracts/README.md)。项目显示名改名不移动目录，不改变节点/entry ID；整项目删除采用系统回收站。
 
 Editor 新建项目可先选择游戏 App EXE：契约目录为空时，只在 EXE 同级与同级 `lib/` 查找 `GalNet.Project.Contracts.dll`，分别对应普通构建与当前发行布局。唯一结果自动填充目录；已有输入不覆盖，缺失或多份结果提示手动选择。已选 App 时不因契约缺失回退到默认契约。自定义来源在创建前解析静态托管依赖闭包并验证，仅部署契约及其非平台托管依赖，不复制 App、运行时或无关文件；DLL 字节保持不变。动态或原生加载不属于作者契约。未选 App 且契约目录为空时保留默认契约部署流程。所选 EXE 在进入工作区前保存到 `.galnet/editor/debug-launch.json`，供现有外部调试启动流程使用。
 
@@ -49,7 +49,7 @@ Group 节点 DTO 可保存可选字符串 `storyPackage`；空字符串属于本
 {
   "version": 1,
   "sections": {
-    "galnet.project": { "version": 2, "data": { "defaultWidth": 1920 } },
+    "galnet.project": { "version": 2, "data": { "defaultWidth": 1920, "orientationPolicy": "Unforced", "defaultOrientation": "Landscape" } },
     "developer.options": { "version": 1, "data": { "enabled": true } }
   }
 }
@@ -58,6 +58,8 @@ Group 节点 DTO 可保存可选字符串 `storyPackage`；空字符串属于本
 根信封固定为 version/sections；section 信封固定为正整数 version 和对象 data。重复 JSON 属性拒绝。未知 section 的版本和 data 原样保留；已声明 section 的未知字段在类型化修改时保留。缺省 section 按调用方声明读取新的默认 DTO，不写入文件。类型化读取是隔离快照，修改后须调用 `configuration.Set(section, dto)` 显式发布。项目契约可公开静态 `ProjectConfigurationSchema Configurations`，缺省为空；schema 复用 FieldDescriptor/ValueValidation，负责已声明字段和领域规则。默认模板显式选择可选 `DefaultProjectConfiguration.Schema`，不由 Core/Storage 自动注入。
 
 通用作者表单通过 section.Resolve 读取隔离的有效值快照（含默认值），不会把默认值写回原始配置；原始 section 仍是唯一持久源。项目设置窗口的字段草稿通过所选 schema 校验后批量进入项目历史，Undo/Redo 保留 section 的缺省状态及无关 section。
+
+默认 `galnet.project` 配置含 `orientationPolicy`（`Unforced`、`ForceLandscape`、`ForcePortrait`）和 `defaultOrientation`（`Landscape`、`Portrait`）。缺省为不强制、默认横屏；Editor 只在不强制时显示默认方向。它们随项目内容进入游戏包，由宿主在运行时应用，不属于可由玩家修改的玩家偏好。
 
 配置补丁命令为 `project.configuration.patch`，接收 `sectionId`、必需的 `values` 对象及可选 `remove` 字段 ID 列表。先删除、后覆盖，显式 null 与缺省分开；仅允许修改声明的字段，完整候选验证成功才替换 section，其他字段/section 保留。构建与导出使用调用方所选 schema，在发布产物前验证已存储配置。
 
@@ -84,7 +86,7 @@ Group 节点 DTO 可保存可选字符串 `storyPackage`；空字符串属于本
 
 传入 `.galpak` 时，`GameInstallation.OpenAsync` 先读取固定 `pak/game.pak` 入口和内部安装清单，校验声明路径、条目大小与 SHA-256，再原子安装到包文件旁的 `pak/`。`GalpakInstaller.InstallAsync` 显式目标表示实际内容根，目标为 `app/pak` 时不会再追加 `pak`；返回实际内容根。普通解压工具选择解压到应用目录同样得到 `app/pak`。相同安装可复用并保留外置翻译/补丁；不同或损坏内容不会覆盖现有目录。只接受完整 v4 安装索引，不提供旧版归档兼容；旧内容需重新导出。
 
-运行时只装载 content 描述中声明并校验的基础分片，额外丢入 Assets/Paks 的文件不贡献覆盖。包内 content.json v3 保存固定 graphId、projectId、buildId、basePaks、stories 和 localizationPak；每个文件描述路径、大小、SHA-256。Graph 和编译 Group 经普通资源 provider 加载，配置/人物/文本从文档包读取。旧 content v2 安装目录仍按散文件读取；发现 game.pak 时优先使用且损坏报错，不回退到散文件。旧 GPAK v2 或 loose Graph 发行内容仍需重新导出。
+运行时只装载 content 描述中声明并校验的基础分片，额外丢入 Assets/Paks 的文件不贡献覆盖。包内 content.json v3 保存固定 graphId、projectId、buildId、basePaks、stories 和 localizationPak；每个文件描述路径、大小、SHA-256。Graph 和编译 Group 经普通资源 provider 加载，配置/人物/文本从文档包读取。安装目录必须包含 game.pak；旧 content v2 散文件目录不受支持，损坏的打包文档直接报错。旧 GPAK v2 或 loose Graph 发行内容仍需重新导出。
 
 正常导出将全部剧情分片封装在 galpak 内的 `pak/StoryPatches/<buildId>/*.pak`，不再旁置；目录导出放在目标内容根内同一路径。两种导出的文档与载荷一致。安装完整归档时任何已声明分片缺失都会拒绝；安装后运行仍允许整个剧情包零分片表示未安装，存在部分分片、哈希错误、用途/项目/构建不匹配或依赖缺失都拒绝。以头部而非文件名识别分片，缺席 Group 沿正常出口跳过；纯空 Group 推进循环拒绝。剧情目录按构建隔离，旧基础包不会采用新构建的剧情片段。
 
@@ -110,14 +112,14 @@ GameInstallation 缓存当前包集合；重启或新建安装会话采用新增
 {
   "version": 2,
   "types": [{ "typeId": "cg", "resourceType": "sprite" }],
-  "items": [{ "id": 100, "typeId": "cg", "resourceId": "asset-guid", "title": "Opening" }]
+  "items": [{ "id": 100, "typeId": "cg", "resourceId": "asset-guid", "displayNameKey": "asset.opening.name" }]
 }
 ```
 
-加载时会与当前冻结 `IGalleryTypeCatalog` 校验；生成文件不会反向注册类型。每项对应 Player bool `gallery_<id>_unlocked`，解锁状态不写回 metadata 或该 JSON。
+加载时与当前冻结 `IGalleryTypeCatalog` 取交集；相同 type ID 的资源类型映射冲突仍拒绝，未注册类型不显示。生成文件不会反向注册类型。每项对应 Player bool `gallery_<id>_unlocked`，解锁状态不写回 metadata 或该 JSON。
 
 ---
 
 [文档首页](Home) · [上级：内容与资源规范](Spec-Content)
 
-由 [spec/content/file-formats.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/content/file-formats.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [spec/content/file-formats.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/content/file-formats.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

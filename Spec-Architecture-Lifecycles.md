@@ -12,7 +12,7 @@
            PakFileProvider(Assets/Paks/**/*.pak) ─ GUID -> PAK bytes
 ```
 
-`.galpak` 是带 `pak/` 外层的 ZIP 运输容器。v3 固定入口 game.pak 包含安装清单、content 描述、设置、人物和 Gallery 等内部文档；localization.pak 每种语言一个逻辑文本条目。`GameInstallation` 验证并安装后，Storage 从文档包构造中立内容对象，Graph/Group 从普通资源 PAK 加载。文档包使用 Assets 的独立固定 document 类型目录，不贡献普通资源 provider，也不受资源补丁替换。旧 v1/v2 galpak 与 content v2 散文档读取保持兼容。桌面 Sample 默认选择应用同级 `pak/`，应用根与托管依赖所在的 `lib/` 分离；此定位策略属于 Sample 组合根，不进入共享内容加载器。详见 [资源](Spec-Content-Assets) 与 [文件格式](Spec-Content-File-Formats)。
+`.galpak` 是带 `pak/` 外层的 ZIP 运输容器。固定入口 game.pak 包含安装清单、content 描述、设置、人物和 Gallery 等内部文档；localization.pak 每种语言一个逻辑文本条目。`GameInstallation` 验证并安装后，Storage 从文档包构造中立内容对象，Graph/Group 从普通资源 PAK 加载。文档包使用 Assets 的独立固定 document 类型目录，不贡献普通资源 provider，也不受资源补丁替换。旧归档和 content v2 散文档不受支持，必须重新导出。桌面 Sample 默认选择应用同级 `pak/`，应用根与托管依赖所在的 `lib/` 分离；此定位策略属于 Sample 组合根，不进入共享内容加载器。详见 [资源](Spec-Content-Assets) 与 [文件格式](Spec-Content-File-Formats)。
 
 ## 游戏运行
 
@@ -30,8 +30,15 @@ Gallery catalog 是平台无关的静态内容。宿主把其自动生成的 `ga
 
 Avalonia GameView 通过精确 Gallery `typeId` 的 `IGalleryPageRegistry` 选择页面。零个有内容类型时入口不可用，一个类型直达，多类型显示选择页；没有页面映射时进入诊断页，绝不按资源类型 fallback。Gallery 媒体的路径适配由宿主 resolver 完成，并且必须以 `AssetManager` acquire 的内容为来源。
 
+
+## Sample UI 与内置机制
+
+Sample 单个应用项目拥有所有页面 XAML、应用 VM、导航及语言/确认/公告布局。GamePresentationState、SaveSlotCollection、Gallery 的预览/媒体/独立重播状态属于内置机制；页面组合这些对象并负责应用路由，不复制等待者、解码、轮询或 run 清理。GamePage.Presentation 独立于 DataContext。
+
+AvaloniaPlayerHost 拥有 scope、初始化取消、会话及后端释放，应用显式提供 IPlayerApplication。无布局 PlayerSurface 维护确认取消、焦点恢复、输入屏蔽与公告解绑。Gallery 重播释放等待 pending startup 收束，旧缩略图任务不能回写替换后的列表；这些规则在直接修改项目页面后仍然成立。应用样式每个根独立创建，配色库不决定页面和资源生命周期。
+
 ---
 
 [文档首页](Home) · [上级：架构设计](Spec-Architecture)
 
-由 [spec/architecture/lifecycles.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/spec/architecture/lifecycles.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [spec/architecture/lifecycles.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/architecture/lifecycles.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

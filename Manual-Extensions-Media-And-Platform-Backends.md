@@ -97,7 +97,7 @@ cmake --build out/native-ios --config Release
 
 ## 桌面 VLC 配置与会话所有权
 
-剧情视频、Gallery 播放/缩略图和 Editor 音频预览通过 `GalNet.Media.LibVlc.LibVlcFactory` 创建会话。组合根可以在 `AddAvaloniaGameViewPages` / `AddEditorServices` 前注册自己的 singleton factory；默认注册使用 TryAdd，不覆盖宿主选择。工厂只集中原生初始化和加载配置，每个调用方仍释放自己的 LibVLC/MediaPlayer，Gallery 与剧情播放器不互相接管。
+剧情视频、Gallery 播放/缩略图和 Editor 音频预览通过 `GalNet.Media.LibVlc.LibVlcFactory` 创建会话。组合根可以在 `AddAvaloniaGameView` / `AddEditorServices` 前注册自己的 singleton factory；默认注册使用 TryAdd，不覆盖宿主选择。工厂只集中原生初始化和加载配置，每个调用方仍释放自己的 LibVLC/MediaPlayer，Gallery 与剧情播放器不互相接管。
 
 ```csharp
 services.AddSingleton(new LibVlcFactory(new LibVlcOptions
@@ -125,4 +125,4 @@ Linux 默认使用系统 loader；LibVLCSharp 的 Core.Initialize(directory) 参
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/media-and-platform-backends.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/extensions/media-and-platform-backends.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/extensions/media-and-platform-backends.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/extensions/media-and-platform-backends.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

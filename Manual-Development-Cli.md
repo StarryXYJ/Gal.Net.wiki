@@ -14,10 +14,10 @@ dotnet run --project src/Editor/GalNet.Editor.Headless -- help --search group --
 
 静态引用查询的 complete 为 false 时，不能把空结果解释为没有引用；自定义 C#、表达式和不透明结构可能超出分析能力。
 
-常用任务分别见[外部工具创作](Manual-Editor-External-Tools)、[内容导出](Manual-Editor-Content-Packaging)、[游戏合包](Manual-Publishing-Game-Distribution)。更详细的组件入口和边界见 [CLI README](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/src/Editor/GalNet.Editor.Headless/README.md)。
+常用任务分别见[外部工具创作](Manual-Editor-External-Tools)、[内容导出](Manual-Editor-Content-Packaging)、[游戏合包](Manual-Publishing-Game-Distribution)。更详细的组件入口和边界见 [CLI README](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/src/Editor/GalNet.Editor.Headless/README.md)。
 
 ---
 
 [文档首页](Home) · [上级：项目开发](Manual-Development)
 
-由 [manual/development/cli.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/development/cli.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/development/cli.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/development/cli.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

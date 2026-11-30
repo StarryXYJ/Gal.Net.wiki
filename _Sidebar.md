@@ -24,7 +24,7 @@
       - [存档、对白历史与 Gallery](Manual-Sample-Saves-History-And-Gallery)
       - [平台支持与验证范围](Manual-Sample-Platform-Support)
     - [Sample 与宿主扩展](Manual-Extensions)
-      - [定制 Avalonia Sample](Manual-Extensions-Customize-Sample)
+      - [定制跨平台 Sample](Manual-Extensions-Customize-Sample)
       - [页面与主题扩展](Manual-Extensions-Pages-And-Themes)
       - [用通用原语调用项目逻辑](Manual-Extensions-Actions-And-Contracts)
       - [设置、变量与会话扩展](Manual-Extensions-Settings-And-Variables)

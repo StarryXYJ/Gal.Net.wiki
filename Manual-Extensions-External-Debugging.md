@@ -2,7 +2,7 @@
 
 ## 游戏接入
 
-Sample 必须以 `EnableGameDebugging=true` 构建才能接入（Debug 配置默认开启，Release 默认关闭），`EnableLaunchArguments` 默认随之开启。发布给玩家的 Sample 不包含调试协议、工具和启动参数；Release 联调可显式传入 `-p:EnableGameDebugging=true`，或使用发行脚本的 `-SampleFlavor Developer` 生成带符号的开发包。详见[调试构建与玩家发行](Manual-Extensions-Customize-Sample#%E8%B0%83%E8%AF%95%E6%9E%84%E5%BB%BA%E4%B8%8E%E7%8E%A9%E5%AE%B6%E5%8F%91%E8%A1%8C)。
+Sample 必须以 `EnableGameDebugging=true` 构建才能接入（Debug 配置默认开启，Release 默认关闭），`EnableLaunchArguments` 默认随之开启。发布给玩家的 Sample 不包含调试协议、工具和启动参数；Release 联调可显式传入 `-p:EnableGameDebugging=true`，或使用发行脚本的 `-SampleFlavor Developer` 生成带调试协议的开发包。两种发行 flavor 都不带 PDB，详见[调试构建与玩家发行](Manual-Extensions-Customize-Sample#%E8%B0%83%E8%AF%95%E6%9E%84%E5%BB%BA%E4%B8%8E%E7%8E%A9%E5%AE%B6%E5%8F%91%E8%A1%8C)。
 
 引用 `GalNet.Debugging`，在项目组合根创建服务。开始回调可省略，开始/停止回调中所需的 UI 调度由宿主负责。
 
@@ -34,4 +34,4 @@ using var binding = host.AttachRun(adapter);
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/external-debugging.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/extensions/external-debugging.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/extensions/external-debugging.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/extensions/external-debugging.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

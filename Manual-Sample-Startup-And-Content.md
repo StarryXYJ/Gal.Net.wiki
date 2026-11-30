@@ -4,11 +4,13 @@
 
 | 工程 | 职责 |
 | --- | --- |
-| GalNet.Sample.Avalonia | 桌面入口，项目启动策略及可选开发调试工具 |
-| GalNet.Sample.Player | 共享玩家 UI、语言选择、配置、会话与内容安装辅助库；不是独立可执行程序 |
 | GalNet.Sample.CrossPlatform | Desktop/Android/iOS/Browser 平台宿主集合，实际验证范围见平台页 |
 | GalNet.Sample.Headless | 不含 Avalonia UI 的终端示例与引擎自检入口 |
 | GalNet.Sample.Contracts | 工具和玩家共享的项目作者契约 |
+
+跨平台 UI Sample 的共享主项目通过 `SampleCustomization` 配置主题、项目文案、契约及执行模块。通用玩家视图和会话协调来自 `Avalonia.GameHost`，无需额外的 Sample 玩家库。
+
+Headless 的推进与选项共用一个终端输入读取；提示取消后，尚未完成的读取由下一提示接收。输入流关闭时，等待选项或推进会报告输入结束。
 
 ## 桌面加载规则
 
@@ -28,4 +30,4 @@ CrossPlatform 通过 `PrepareLaunchAsync` 交给平台确定内容与可写目�
 
 [文档首页](Home) · [上级：Sample 使用](Manual-Sample)
 
-由 [manual/sample/startup-and-content.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/sample/startup-and-content.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/sample/startup-and-content.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/sample/startup-and-content.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

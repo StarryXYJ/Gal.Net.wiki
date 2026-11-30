@@ -28,7 +28,7 @@
     - [存档、对白历史与 Gallery](Manual-Sample-Saves-History-And-Gallery)
     - [平台支持与验证范围](Manual-Sample-Platform-Support)
   - [Sample 与宿主扩展](Manual-Extensions)
-    - [定制 Avalonia Sample](Manual-Extensions-Customize-Sample)
+    - [定制跨平台 Sample](Manual-Extensions-Customize-Sample)
     - [页面与主题扩展](Manual-Extensions-Pages-And-Themes)
     - [用通用原语调用项目逻辑](Manual-Extensions-Actions-And-Contracts)
     - [设置、变量与会话扩展](Manual-Extensions-Settings-And-Variables)
@@ -82,4 +82,4 @@
 
 [文档首页](Home)
 
-由 [README.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/README.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [README.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/README.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

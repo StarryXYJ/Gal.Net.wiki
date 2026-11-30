@@ -13,8 +13,14 @@
 
 导出按实际依赖收集资源；自定义结构中的隐式引用未必可静态分析，需显式声明依赖。详细限制见[内容打包](Manual-Editor-Content-Packaging)。作者目录、运行资源租约与 PAK 格式分别见[文件操作](Spec-Editor-Project-And-Files)和[资源规范](Spec-Content-Assets)。
 
+## 资源名称与鉴赏
+
+所有资源均可在 Inspector 填写可选的“资源名称（开发语言）”和“鉴赏解锁 ID”。名称输入实际文本，编辑器内部生成稳定 key；i18n 页“资源名称”子面板集中编辑各语言，并可定位原资源。Graph 中选中 Group 后也可在 Inspector 编辑相同字段，并选择可选场景封面。普通节点显示名称与玩家看到的资源名称分别保存。
+
+ID 留空不加入鉴赏，填写时须为全局唯一正整数，同时用于排序。修改现有 ID 会影响已有玩家解锁记录。未被目标应用实现的类型保留这些字段，但不显示在鉴赏中；名称可以被其他功能独立使用。清空名称或 ID 不自动删除已保存的翻译。名称、metadata 和翻译修改使用项目历史与保存边界。
+
 ---
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/resources.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/editor/resources.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/editor/resources.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/editor/resources.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

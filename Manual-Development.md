@@ -13,4 +13,4 @@
 
 [文档首页](Home) · [上级：操作手册](Manual)
 
-由 [manual/development/README.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/manual/development/README.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [manual/development/README.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/development/README.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。

@@ -24,7 +24,7 @@
 | 游戏执行上下文 | `IGameContext` | primitive/呈现借用的变量、场景与游戏能力；游标修改和读档由 Engine 管理。 |
 | 呈现端口 | presenter interfaces | 宿主提供的窄端口，例如 dialogue、choice、layer、animation、effect。 |
 | 快照 | `GameSnapshot` | 可保存和恢复的运行时位置、变量与场景状态。 |
-| Gallery 目录 | `GalleryCatalog` | 由资源 `.meta.gallery[]` 与冻结类型注册聚合、在发行包中生成快照的不可变类型与资源条目索引，通过 `GameContent.Gallery` 交给宿主。 |
+| Gallery 目录 | `GalleryCatalog` | 由资源 `.meta.galleryUnlockId` 与冻结类型注册聚合、在发行包中生成快照的不可变类型与资源条目索引，通过 `GameContent.Gallery` 交给宿主。 |
 | Gallery 类型 | `GalleryTypeRegistration` | 一个稳定 Gallery type ID 与资源类型字符串的关联；不等同于 Entry 模块或资源 decoder。 |
 | Gallery 条目 | `GalleryItem` | 使用全局唯一正整数 ID、Gallery type ID 和资源 GUID 描述的一项静态 Gallery 内容。 |
 | Gallery 解锁变量 | `gallery_<item-id>_unlocked` | 每个 Gallery item 自动生成、默认 `false`、跨存档槽持久化的系统 Player bool；是 Gallery 解锁的唯一真源。 |
@@ -72,22 +72,22 @@
 | 资源提供者 | `IAssetProvider` | 打开命名资源归档的来源，例如本地目录或 pak。 |
 | 归档 | `IArchive` | 按资源 ID 或路径寻址的一组 `IGameFile`。 |
 | 游戏文件 | `IGameFile` | 可重复读取的资源源描述，不是已解码资源或引用计数句柄。 |
-| 资源 metadata | `AssetMeta` / `.meta` | 与 `Assets/` 中资源相邻的描述文件，保存稳定 ID、资源类型及类型专属字段；`gallery[]` 是 Gallery 的唯一作者真源。 |
+| 资源 metadata | `AssetMeta` / `.meta` | 与 `Assets/` 中资源相邻的描述文件，保存稳定 ID、资源类型及类型专属字段；可选名称 key 与鉴赏解锁 ID 可被所有资源携带，鉴赏按应用注册类型聚合。 |
 | 资源类型目录 | `IResourceTypeCatalog` | 在组合期冻结的资源 type ID 到 `AssetMeta` DTO 的身份表；供 metadata、PAK、预览和导出共同使用。 |
 | Gallery 类型目录 | `IGalleryTypeCatalog` | 在组合期冻结的 Gallery type ID 到资源 type ID 的身份表；它不由 `gallery.json` 或资源 metadata 反向创建。 |
 | 资源管理器 | `IAssetManager` | 从 provider 按 GUID 定位资源，按 `(GUID, CLR 类型)` 解码/缓存，并以 `AssetHandle<T>` 引用计数释放已解析资源。 |
 | 资源句柄 | `AssetHandle<T>` | 一次成功 acquire 的独立资源引用；幂等 Dispose 只释放该次引用。 |
 | 资源解码器 | `IAssetDecoder<T>` | 将某种资源 type ID 的 `IGameFile` 解码为目标 CLR 类型；由宿主向资源管理器注册，不属于资源 metadata 类型注册。 |
-| 游戏内容提供者 | `IGameContentProvider` | 读取 Graph、设置、I18n 与 Gallery 等特殊内容的边界；`ProjectGameContentProvider` 从开发目录聚合 metadata，`InstalledGameContentProvider` 从 game.pak/localization.pak 读取内部文档与文本，兼容旧散文档。 |
+| 游戏内容提供者 | `IGameContentProvider` | 读取 Graph、设置、I18n 与 Gallery 等特殊内容的边界；`ProjectGameContentProvider` 从开发目录聚合 metadata，`InstalledGameContentProvider` 从 game.pak/localization.pak 读取内部文档与文本。 |
 | pak | `.pak` | `PakBuilder` 构建的资源归档，含资源索引和数据。 |
 | 分发包 | `.galpak` | ZIP 分发容器，v3 以 `pak/` 为外层，含 game.pak、localization.pak、`Assets/Paks/*-base.pak` 和空扩展目录；可验证后解压安装。剧情 PAK 随导出生成在外部，资源覆盖 PAK 独立导出。 |
 | 剧情包 | story PAK | 同名 `storyPackage` Group 的独立依赖闭包减去本体资源，可由多个物理 PAK 组成；整体未安装时沿正常出口跳过。 |
 | 资源覆盖包 | override PAK | 携带原资源到替换资源的映射与目标依赖；按 priority、最终 PAK hash 确定覆盖来源。 |
-| manifest | `installation.json` | galpak v3 的 game.pak 内部安装清单，载荷路径相对内容根，描述项目与其余载荷 SHA-256/大小；兼容 v1/v2 的 `<项目名>.galnet` 外置清单。 |
+| manifest | `installation.json` | game.pak 内部 v4 安装清单，载荷路径相对内容根，描述项目与其余载荷 SHA-256/大小。 |
 | 游戏安装 | `GameInstallation` | 将开发目录或验证并安装后的 `.galpak` 统一为内容 provider 与有序资源 provider 的宿主输入。 |
 
 ---
 
 [文档首页](Home) · [上级：GalNet 文档](Home)
 
-由 [glossary.md](https://github.com/StarryXYJ/Gal.Net/blob/9fd078206882b04dc1b7f5e69f5aac89192a5fb7/docs/glossary.md) 生成。来源提交 `9fd078206882`；请在主仓库修改正文。
+由 [glossary.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/glossary.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
