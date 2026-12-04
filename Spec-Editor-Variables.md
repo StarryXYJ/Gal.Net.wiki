@@ -28,10 +28,10 @@ IVariableDefinitionService 只提供保留稳定 UID 的独立声明快照和刷
 
 项目意图按稳定 UID/节点 ID/Entry ID 查找，不持有关闭的面板；修改前检查实际声明和引用，失败不移动历史游标。通知失败尝试恢复声明与引用，恢复再次失败进入项目 RepairRequired。已打开 Group 的条件、参数投影、变量候选及诊断在编辑和历史执行后刷新。四语覆盖面板、错误和历史标题。
 
-变量面板实现与验证见 F-20261015-02 / P5c；声明/运行时边界与旧入口清理见 [Editor 状态精简](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261021-01-editor-state-simplification/summary.md)。CLI 变量重命名策略没有借此变为相同策略；后续统一入口时须另外处理。
+变量面板实现与验证见 F-20261015-02 / P5c；声明/运行时边界与旧入口清理见 [Editor 状态精简](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261021-01-editor-state-simplification/summary.md)。CLI 变量重命名策略没有借此变为相同策略；后续统一入口时须另外处理。
 
 ---
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/variables.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/editor/variables.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [spec/editor/variables.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/editor/variables.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

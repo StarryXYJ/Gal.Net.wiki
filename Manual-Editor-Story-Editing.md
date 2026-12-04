@@ -22,4 +22,4 @@ Group 条目行和 Inspector 的“预设”按钮打开当前条目类型的项
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/story-editing.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/editor/story-editing.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/editor/story-editing.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/editor/story-editing.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

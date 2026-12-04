@@ -90,7 +90,7 @@ dotnet build src/Samples/GalNet.Sample.CrossPlatform/GalNet.Sample.CrossPlatform
 - 项目实际使用的页面已注册，`GamePage` 布局可在目标分辨率和输入方式下工作。
 - 退出、切换项目和读档均由会话链路释放旧的 presentation、媒体与资源。
 
-配色和字体入口见[Themes README](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/src/Presentation/GalNet.Avalonia.Themes/README.md)；运行与页面的精确约束见[Avalonia 游戏页面规范](Spec-Presentation-Game-View)。
+配色和字体入口见[Themes README](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/src/Presentation/GalNet.Avalonia.Themes/README.md)；运行与页面的精确约束见[Avalonia 游戏页面规范](Spec-Presentation-Game-View)。
 
 
 通用文本卡与音乐公告共用 `PlayerSurface.TextCards`。App 在 PlayerView 的 `TextCardTheme.default/music/location/chapter` 中定制 ContentControl 模板；可以增加任意 `TextCardTheme.<styleName>`，缺失时回退 default。构造 PlayerView 后可设置 `TextCards.ResolveStyle` 返回各样式的入场、停留、退场时长和移动距离。根容器需保留 PlayerRoot 名称，内置表面在系统确认层前放入文本卡及透明遮罩面。剧情原语与九宫格位置见[默认视觉库](Manual-Editor-Default-Visuals#%E9%80%9A%E7%94%A8%E6%96%87%E6%9C%AC%E5%8D%A1)。
@@ -99,4 +99,4 @@ dotnet build src/Samples/GalNet.Sample.CrossPlatform/GalNet.Sample.CrossPlatform
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/customize-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/extensions/customize-sample.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/extensions/customize-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/extensions/customize-sample.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

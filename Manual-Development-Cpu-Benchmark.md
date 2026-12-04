@@ -120,4 +120,4 @@ CPU 采样数量不等于精确毫秒数，也不能证明线程等待或 GPU �
 
 [文档首页](Home) · [上级：项目开发](Manual-Development)
 
-由 [manual/development/cpu-benchmark.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/development/cpu-benchmark.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/development/cpu-benchmark.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/development/cpu-benchmark.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

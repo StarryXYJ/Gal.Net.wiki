@@ -83,7 +83,7 @@ dotnet test test/GalNet.Presentation.Tests/GalNet.Presentation.Tests.csproj -c R
   --filter FullyQualifiedName~SampleAotPreparationTests
 ```
 
-上述筛选测试不代替普通完整回归；普通测试使用默认反射设置。桌面 NativeAOT 仍需针对 CrossPlatform 建立并通过严格最终链接验证，不压制 ILLink/ILC 警告；本轮实现及具体剩余阻塞见 [Sample AOT 准备记录](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261027-04-tagged-release/sample-aot-preparation-20261028.md)。iOS 还需选择对应 .NET/Avalonia 发布路线，并在 Mac/Xcode 和真机上验证。
+上述筛选测试不代替普通完整回归；普通测试使用默认反射设置。桌面 NativeAOT 仍需针对 CrossPlatform 建立并通过严格最终链接验证，不压制 ILLink/ILC 警告；本轮实现及具体剩余阻塞见 [Sample AOT 准备记录](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261027-04-tagged-release/sample-aot-preparation-20261028.md)。iOS 还需选择对应 .NET/Avalonia 发布路线，并在 Mac/Xcode 和真机上验证。
 
 本地已验证 Windows x64 NativeAOT 的 Headless 引擎闭包；CI 配置覆盖 Windows/Linux。测试工程本身是否支持 NativeAOT 取决于 test runner，普通 `dotnet test` 不等于运行了 NativeAOT。
 
@@ -93,4 +93,4 @@ dotnet test test/GalNet.Presentation.Tests/GalNet.Presentation.Tests.csproj -c R
 
 [文档首页](Home) · [上级：构建与发布](Manual-Publishing)
 
-由 [manual/publishing/native-aot.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/publishing/native-aot.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/publishing/native-aot.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/publishing/native-aot.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

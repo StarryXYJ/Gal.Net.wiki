@@ -4,7 +4,7 @@
 
 <!-- navigation:start -->
 - [构建、测试与本地 CI](Manual-Development-Build-And-Test)
-- [使用项目工具 CLI](Manual-Development-Cli)
+- [项目工具 CLI](Manual-Development-Cli)
 - [测量 CPU 启动](Manual-Development-Cpu-Benchmark)
 - [文档维护与 Wiki 同步](Manual-Development-Documentation)
 <!-- navigation:end -->
@@ -13,4 +13,4 @@
 
 [文档首页](Home) · [上级：操作手册](Manual)
 
-由 [manual/development/README.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/development/README.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/development/README.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/development/README.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

@@ -63,4 +63,4 @@ UpdateVariablesAsync 可在同一门内读取独立变量快照并同步计算�
 
 [文档首页](Home) · [上级：运行时规范](Spec-Runtime)
 
-由 [spec/runtime/state-and-save.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/runtime/state-and-save.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [spec/runtime/state-and-save.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/runtime/state-and-save.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

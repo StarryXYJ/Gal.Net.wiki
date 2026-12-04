@@ -106,7 +106,7 @@ animation.stop 的播放字段使用共享卡片选择器，显示本地化播�
 
 选择器展示一定存在与可能存在两类候选；不完整分析显示提示，仍允许作者选择可能目标。控件自行管理展示和焦点，字段与 Timeline 各自保存结果；没有统一弹窗调度服务。普通字段确认是一条项目内容历史，候选查询、搜索、取消均不写内容。切换/删除条目、改变写入方参数或相关查询结果、关闭项目后，旧选择不能提交；无关作者修改、名称/语言刷新和保存相同作者内容不使选择失效。相关变化后再撤销不会复活旧选择。
 
-验证记录见 [P6e1](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261015-02-editor-authoring-workspace/phase-6e1.md)、[P6e2b](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261015-02-editor-authoring-workspace/scene-locator-plan.md) 与 [P6e4a](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261015-02-editor-authoring-workspace/phase-6e4.md)。
+验证记录见 [P6e1](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261015-02-editor-authoring-workspace/phase-6e1.md)、[P6e2b](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261015-02-editor-authoring-workspace/scene-locator-plan.md) 与 [P6e4a](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261015-02-editor-authoring-workspace/phase-6e4.md)。
 
 ## 作者关系与引用诊断
 
@@ -147,4 +147,4 @@ apply 创建/更新精确键；stop 删除单个精确键，all 显式清空一�
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/scene-targets.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/editor/scene-targets.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [spec/editor/scene-targets.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/editor/scene-targets.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

@@ -13,16 +13,16 @@
 | 桌面手柄 | SDL3 后端已有 Windows/WSLg 自动化与虚拟设备验证；真实手柄及其他平台验收仍需完成，缺库时应保留键鼠能力 |
 | NativeAOT | Headless 引擎闭包已有验证；不能据此声称完整 Avalonia 玩家、视频后端或 iOS 已完成 NativeAOT |
 
-构建跨平台应用先阅读 [CrossPlatform 工程说明](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/src/Samples/GalNet.Sample.CrossPlatform/README.md)和[后端接入](Manual-Extensions-Media-And-Platform-Backends)。平台项目拥有可写目录、生命周期和原生部署策略；跨平台共享 UI 不承担所有系统适配。
+构建跨平台应用先阅读 [CrossPlatform 工程说明](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/src/Samples/GalNet.Sample.CrossPlatform/README.md)和[后端接入](Manual-Extensions-Media-And-Platform-Backends)。平台项目拥有可写目录、生命周期和原生部署策略；跨平台共享 UI 不承担所有系统适配。
 
 默认 Avalonia Sample 从项目 `galnet.project` 配置读取方向策略。桌面按项目方向调整窗口初始比例；Android 和 iOS 由原生宿主应用方向请求。`Unforced` 时只以默认方向作启动偏好，玩家可按设备能力旋转。玩家偏好中没有项目方向设置。当前源代码已接线，设备方向行为仍需相应平台实机验证。
 
-维护本页时应以对应构建、实跑或验收证据为准。历史证据及剩余矩阵见[跨平台 feature](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261029-05-cross-platform-applications/progress-summary.md)，不能把旧候选自动当作包含最新源码变更。
+维护本页时应以对应构建、实跑或验收证据为准。历史证据及剩余矩阵见[跨平台 feature](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261029-05-cross-platform-applications/progress-summary.md)，不能把旧候选自动当作包含最新源码变更。
 
-当前应用 UI 归属调整及各层证据见[单项目模板总结](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/features/F-20261031-02-sample-ui-template/summary.md)。
+当前应用 UI 归属调整及各层证据见[单项目模板总结](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/features/F-20261031-02-sample-ui-template/summary.md)。
 
 ---
 
 [文档首页](Home) · [上级：Sample 使用](Manual-Sample)
 
-由 [manual/sample/platform-support.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/sample/platform-support.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/sample/platform-support.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/sample/platform-support.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

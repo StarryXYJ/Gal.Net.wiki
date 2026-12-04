@@ -20,4 +20,4 @@ Editor 正常入口在平台初始化前启动两个数据准备任务（设置�
 
 [文档首页](Home) · [上级：架构设计](Spec-Architecture)
 
-由 [spec/architecture/diagnostics.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/architecture/diagnostics.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [spec/architecture/diagnostics.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/architecture/diagnostics.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

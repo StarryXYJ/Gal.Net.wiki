@@ -118,7 +118,7 @@ Push 的 anchorX/anchorY 为相对画布中心的逻辑坐标。锚点缩放与 
 
 ## 展示与范围
 
-GameTestCase 按主题分组比较基础与扩展视觉库：`shaders` 集中展示 shader/景深，`masks` 展示遮罩，`characters` 展示人物与情绪，`weather` 展示天气，`transitions` 展示转场。两条路线均可体验完整案例；详见 [演示项目](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/GameTestCase/README.md)。
+GameTestCase 按主题分组比较基础与扩展视觉库：`shaders` 集中展示 shader/景深，`masks` 展示遮罩，`characters` 展示人物与情绪，`weather` 展示天气，`transitions` 展示转场。两条路线均可体验完整案例；详见 [演示项目](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/GameTestCase/README.md)。
 
 真实相机/深度图景深、散景、自动镜头跟随、描边和翻页尚未实现。下面的扩展库提供显式视差、胶片/故障/波纹、天气和文本卡。
 
@@ -183,4 +183,4 @@ Sample 在 PlayerView.axaml 提供 default/music/location/chapter 主题。音�
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/default-visuals.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/editor/default-visuals.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/editor/default-visuals.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/editor/default-visuals.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

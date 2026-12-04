@@ -10,7 +10,7 @@
 pwsh -NoProfile -File scripts/release/Release.ps1 -Target NuGet -Version 0.1.0-dev.1
 ```
 
-应用使用 [跨平台发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/scripts/ci/README-applications.md) 的 `publish-applications.py` 与 `cross-platform-release.py`；正式流水线见 `.github/workflows/release-build.yml`。分别保留每个宿主/部署方式的锁定还原、发布和封装证据。桌面包采用普通 IL 发布；Editor 的独立 ReadyToRun 配置见 [ReadyToRun](Manual-Publishing-Ready-To-Run)。
+应用使用 [跨平台发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/scripts/ci/README-applications.md) 的 `publish-applications.py` 与 `cross-platform-release.py`；正式流水线见 `.github/workflows/release-build.yml`。分别保留每个宿主/部署方式的锁定还原、发布和封装证据。桌面包采用普通 IL 发布；Editor 的独立 ReadyToRun 配置见 [ReadyToRun](Manual-Publishing-Ready-To-Run)。
 
 应用根包含入口程序、`lib/`、`docs/` 与 `pak/`。契约来自实际目标发布载荷，内容必须使用字节相同的 Core、Builtins、项目契约闭包导出。玩家数据按 projectId 摘要存储在用户 profile，不依赖安装目录或 buildId。
 
@@ -60,7 +60,7 @@ pwsh -File Tools/bind-game.ps1 -Package /path/to/YourGame.galpak -OutputDirector
 
 ## 维护者本地应用入口
 
-使用 `scripts/ci/publish-applications.py` 构建 CrossPlatform 各模式原始载荷，再使用 `scripts/release/cross-platform-release.py` 封装与验证。参数和前置条件见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/scripts/ci/README-applications.md)，完整步骤见 `.github/workflows/release-build.yml`。旧 Avalonia Sample 的 Windows R2R 应用脚本已退役，不再作为维护入口。
+使用 `scripts/ci/publish-applications.py` 构建 CrossPlatform 各模式原始载荷，再使用 `scripts/release/cross-platform-release.py` 封装与验证。参数和前置条件见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/scripts/ci/README-applications.md)，完整步骤见 `.github/workflows/release-build.yml`。旧 Avalonia Sample 的 Windows R2R 应用脚本已退役，不再作为维护入口。
 
 ### SDL3 桌面输入部署
 
@@ -76,4 +76,4 @@ Windows/WSLg 已验证正式适配的虚拟设备、焦点、断连、生命周�
 
 [文档首页](Home) · [上级：构建与发布](Manual-Publishing)
 
-由 [manual/publishing/engine-release.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/publishing/engine-release.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/publishing/engine-release.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/publishing/engine-release.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

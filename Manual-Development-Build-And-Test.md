@@ -28,4 +28,4 @@ pwsh -NoProfile -File scripts/ci/Invoke-CI.ps1 -Stage BuildTest -Coverage
 
 [文档首页](Home) · [上级：项目开发](Manual-Development)
 
-由 [manual/development/build-and-test.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/development/build-and-test.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/development/build-and-test.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/development/build-and-test.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。

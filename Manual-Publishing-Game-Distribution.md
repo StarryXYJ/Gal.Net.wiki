@@ -75,11 +75,11 @@ Linux 另需 `--media-directory <准备好的目录>`，其中包含 native、li
 
 使用 `--content` 时，合包无法重新校验作者数据与 App 契约的语义；契约或内容变化后应使用作者项目重新导出并测试。桌面 `--game-project` 在本次构建后使用显式指定的契约，否则使用 App 发布契约或默认回退。SDK、还原、发布分别保留 stdout/stderr 和退出码，日志目录随 JSON 结果返回；失败不发布最终游戏包，清理自有暂存目录，保留诊断日志。Ctrl+C 停止本次 SDK 进程树并返回 130，普通构建失败返回 5，参数错误返回 2。构建可能产生应用项目正常的 bin/obj 和原生编译缓存，不清除这些项目缓存。
 
-需要联调时，在 `scripts/ci/publish-applications.py` 使用 `--debug`；同时传入 `--bind-game` 可构建绑定 GameTestCase 的调试播放器。BoundDeveloper 接受调试启动参数，但仍校验加载内容的项目身份。正式发布的附件和编译方式见[引擎发布](Manual-Publishing-Engine-Release)；其他模式可按需在本地构建。见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/scripts/ci/README-applications.md)。
+需要联调时，在 `scripts/ci/publish-applications.py` 使用 `--debug`；同时传入 `--bind-game` 可构建绑定 GameTestCase 的调试播放器。BoundDeveloper 接受调试启动参数，但仍校验加载内容的项目身份。正式发布的附件和编译方式见[引擎发布](Manual-Publishing-Engine-Release)；其他模式可按需在本地构建。见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/scripts/ci/README-applications.md)。
 
 完整版无需用户安装 .NET；系统 DLL、Avalonia/Skia/HarfBuzz 与 VLC 视频插件都是体积来源。R2R 保留 IL 并增加预编译代码，不能按 AOT 的体积预期评估。DLL 数量主要来自 VLC 插件，不能仅按扩展名删除；当前保留 x64 插件能力集合。Editor 与 CLI 先独立发布，再将字节一致的重名文件合并到同一目录，依赖冲突会明确失败，不覆盖另一程序的依赖。
 
-应用封装会核对版本、源码 commit、完整文件哈希、部署方式与契约字节身份，最终使用 `cross-platform-release.py seal` 封存矩阵。具体参数见 [引擎发布](Manual-Publishing-Engine-Release) 与 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/scripts/ci/README-applications.md)。归档检查不能代替真实桌面/设备的启动、正常退出、存读档和音视频验收。
+应用封装会核对版本、源码 commit、完整文件哈希、部署方式与契约字节身份，最终使用 `cross-platform-release.py seal` 封存矩阵。具体参数见 [引擎发布](Manual-Publishing-Engine-Release) 与 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/scripts/ci/README-applications.md)。归档检查不能代替真实桌面/设备的启动、正常退出、存读档和音视频验收。
 
 ## 维护者构建绑定游戏
 
@@ -96,4 +96,4 @@ python scripts/release/cross-platform-release.py desktop --raw output/game-raw -
 
 [文档首页](Home) · [上级：构建与发布](Manual-Publishing)
 
-由 [manual/publishing/game-distribution.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/publishing/game-distribution.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
+由 [manual/publishing/game-distribution.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/publishing/game-distribution.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
