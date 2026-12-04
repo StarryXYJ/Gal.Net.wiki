@@ -30,7 +30,7 @@ GameShell 的返回标题和应用输入动作由组合入口提供回调；Game
 
 存档页组合 `SaveSlotCollection`，内置对象订阅槽位更新并释放预览，项目 VM 决定保存后返回及读档流程。SaveSlotCard 的激活按钮在预览图片下层；图片设置 IsHitTestVisible=false，保证应用按钮样式不会遮挡预览，图片区域点击仍能激活槽位，名称和高亮位于上层。Gallery 页面组合 `GalleryThumbnailCollection`、`GalleryImageState`、`GalleryAudioState`、`GalleryVideoState` 与 `GalleryScenePlayback`，内置对象负责预览、轮询、取消与资源释放，不选择具体应用页面。缩略图请求捕获本次取消源与行快照，旧请求不能回写替换后的列表。场景重播等待 pending startup 结束后才释放；已由启动取消路径释放的 run 不再留在 pending slot 中，避免重复释放。
 
-Sample 使用配色库的 `GameTypography.UiFontFamily`，经 `GalNet.Theme.FontFamily` 资源应用于玩家根，跟随宿主默认字体。各平台显式中文回退统一优先 Noto Sans CJK SC / Noto Sans SC / Source Han Sans SC / Source Han Sans CN，不指定微软雅黑或苹方；未命中时仍由系统匹配。Sample 的 AppBuilder 配合 `WithInterFont()` 使用 `CreateFontManagerOptions("fonts:Inter#Inter")`，以自带 Inter 作为默认字体，并统一所有应用 Window 的字体；显式日志等宽字体保留。Inter 不含中文字形，目前未打包中文字体文件；中文需要已安装的 CJK 字体或宿主自行部署，目标平台实际显示仍需验收。Editor 自身字体不在本次范围。
+Sample 使用配色库的 `GameTypography.UiFontFamily`，经 `GalNet.Theme.FontFamily` 资源应用于玩家根，跟随宿主默认字体。各平台显式中文回退统一优先 Noto Sans CJK SC / Noto Sans SC / Source Han Sans SC / Source Han Sans CN，不指定微软雅黑或苹方；未命中时仍由系统匹配。Sample 的 AppBuilder 配合 `WithInterFont()` 使用 `CreateFontManagerOptions("fonts:Inter#Inter")`，以自带 Inter 作为默认字体，并统一所有应用 Window 的字体；显式日志等宽字体保留。Android 宿主在首次玩家布局前预先解析普通和粗体中文回退字形，避免已验证设备上普通中文显示为横条。Inter 不含中文字形，目前未打包中文字体文件；中文需要已安装的 CJK 字体或宿主自行部署，不同设备仍需验证。Editor 自身字体不在本次范围。
 
 需要返回行为的页面继承 `BackNavigablePageViewModel`，获得共享 `BackCommand`、受保护的 `Navigation` 和可重写的 `OnBack()`；默认通过导航历史返回。设置、存读档、鉴赏及其详情、关于页已接入；视频详情的 `OnBack()` 先停止播放。标题、加载和剧情页不默认开启返回。页面 XAML 继续绑定 `BackCommand`，无需绑定键盘事件。
 
@@ -40,7 +40,7 @@ Sample 使用配色库的 `GameTypography.UiFontFamily`，经 `GalNet.Theme.Font
 
 Sample 的标题、加载、游戏、设置、存读档、Gallery/详情/诊断及关于页全部位于项目 Views/ViewModels。项目 VM 定义业务命令和明确路由，复用内置呈现、存档行、缩略图、媒体和重播状态。
 
-同一份 Sample 工程通过 GalNetUsePackages 条件切换内置源码与包依赖。独立复制清单包含平台入口、自有契约及必要构建附件，交付根用 GalNetPackageVersion 选择四个同版本 GalNet 包，不复制引擎 C# 工程或重写 csproj。具体复制、包源和构建步骤见[定制手册](Manual-Extensions-Customize-Sample)。
+仓库的 CrossPlatform Sample 仍通过 `GalNetUsePackages` 条件切换内置源码与包依赖；面向独立产品的 `Templates/GameApp` 则单独维护，并由复制脚本和 `dotnet new galnet-game` 生成。两者都不复制引擎 C# 工程或重写生成后的项目文件；具体复制、包源和构建步骤见[定制手册](Manual-Extensions-Customize-Sample)。
 
 `AddAvaloniaGameView(configureViews, configureGalleryPages)` 为显式映射的普通 VM/View 注册 Scoped 服务，不要求固定全量页面。注册表不可变，映射按实际 VM 类型查找；导航到没有映射的类型会报告其全名。启用游戏/截图能力时分别要求 GamePage/ScreenshotDialog 行为控件，截图窗口每次构造并释放。Gallery 只按显式内容类型匹配，缺失类型由应用的回调显示诊断。
 
@@ -146,11 +146,11 @@ Sample 新增 `operation`（操作）分类，与游戏、画面、音频并列�
 
 原生初始化、更新和释放在 Avalonia UI 线程；同线程多个 scope 共享输入租约，只使用 gamepad 及其隐式 joystick/events 子系统，不创建 SDL 窗口或接管渲染。数据源独占 SDL 输入及 0x600–0x6ff 事件范围，保留其他 SDL 事件；已有外部 input owner 时返回不可用，须由定制宿主显式协调。最后租约只退出自有子系统，不调用全局 SDL_Quit。私有 native 缺失、版本不匹配或初始化失败写入诊断并禁用手柄，键鼠继续可用；移动初始化尚未接入。Windows/WSLg 的虚拟设备自动化不等于真实手柄或 macOS 验收，部署与验证边界见发行手册。
 
-`PlayerInputSettings.OpenHistoryAsync` 接入默认对白历史覆盖层，无回调时历史动作禁用；默认键鼠绑定为 WheelUp，旧偏好仅在缺少该动作且没有手势冲突时补入，显式清空保持无绑定。`IFirstEmptySlotSession.SaveFirstEmptyAsync` 表示普通槽位的首空槽保存，null 表示槽位已满；Sample 在写门内重新查询并保存，满槽打开存档页供玩家选择。该行为独立于单文件 quick-save。
+`PlayerInputSettings.OpenHistoryAsync` 接入默认对白历史覆盖层。无回调时历史动作禁用。默认键鼠绑定为 WheelUp，载入的输入配置直接使用其已保存的绑定。`IFirstEmptySlotSession.SaveFirstEmptyAsync` 表示普通槽位的首空槽保存，null 表示槽位已满；Sample 在写门内重新查询并保存，满槽打开存档页供玩家选择。该行为独立于单文件 quick-save。
 
 默认宿主以 `DialogueHistoryJournal` 保存当前路线已完整显示的 ADV/NVL 文本，保留实际语言的姓名、富文本、进入前已读状态及可选语音引用；Quick/CatchUp 记录实际经过文本，调试重建不追加。新游戏清空，存档/读档恢复对应前缀；历史正文只在实际保存时进入 `GameSnapshot.Attachments[host.dialogue.history]`，状态表只编码计数游标。当前句按稳定边界重新执行，避免重复记录。默认三主题承载 GamePage.History（PART_History），列表虚拟化，每次打开定位末尾；正文行纯显示，不提供悬停、选择、焦点或点击行为，独立语音按钮可重播。打开取消自动/快速并屏蔽剧情输入，Escape/返回按钮关闭，关闭保持手动。
 
-尚未包含历史模块的当前格式旧存档由宿主补入空历史表，从读档后开始记录；无法补回此前没有保存的正文。已存在游标的存档必须具备长度一致的历史正文；其他模块状态校验保持严格。
+宿主存档必须包含 `host.dialogue.history` 状态表。缺少该表的存档无法恢复。历史正文长度须与游标一致，其他模块状态也按各自注册的契约校验。
 
 语音关联使用同 Group、同 raw entry 的紧邻编译原语身份（rawId#n 与 rawId#(n+1)），仅消费该次实际执行的 audio.play；条件跳过清除候选，不跨源或跨执行借用旧语音。对白原语音结束后显示重播按钮；历史行直接使用保存的资源/音轨/增益。`DialogueVoiceReplay` 以独立临时 voice 借用当前后端和轨道混音，不进入剧情音频队列；新的重播替换旧重播，补全文字、推进、选择、开启自动/快速/跳过、关闭历史、读档或结束运行均停止。迟到的音频事件按 voice ID/generation 隔离。
 
@@ -288,4 +288,4 @@ AvaloniaGameHostOptions.AttachPlayer 借用已准备的玩家服务和 profile�
 
 [文档首页](Home) · [上级：呈现与宿主规范](Spec-Presentation)
 
-由 [spec/presentation/game-view.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/presentation/game-view.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [spec/presentation/game-view.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/presentation/game-view.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

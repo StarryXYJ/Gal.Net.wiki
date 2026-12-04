@@ -16,6 +16,8 @@
 
 已读标记属于玩家进度。设置可启用读过文本的颜色，默认关闭；读档恢复和已读状态承担不同职责。
 
+已读进度文件损坏时，图形玩家会询问是否继续。选择继续后，原文件备份为 `progress.json.corrupt-<id>.bak`，新会话从空的已读记录开始，原有存档、设置和已解锁内容仍可使用。终端 Sample 会提示并自动执行同样的备份和恢复。
+
 ## Gallery
 
 Gallery 来自项目资源 metadata 的静态目录，实际解锁由玩家级变量保存，跨存档槽共享。没有可展示内容时入口不可用；多个类型时先选择类型，没有自定义类型的页面映射时显示诊断。
@@ -26,4 +28,4 @@ Gallery 来自项目资源 metadata 的静态目录，实际解锁由玩家级�
 
 [文档首页](Home) · [上级：Sample 使用](Manual-Sample)
 
-由 [manual/sample/saves-history-and-gallery.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/sample/saves-history-and-gallery.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/sample/saves-history-and-gallery.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/sample/saves-history-and-gallery.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

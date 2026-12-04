@@ -96,7 +96,7 @@ CLI 可用 `execute <project> <patch.json>` 修改已声明的 section。例如�
 
 ## 验证清单
 
-最小自有分发器执行/恢复见 [ExecutionBoundaryTests](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/test/GalNet.Runtime.Tests/Engine/ExecutionBoundaryTests.cs)。自有 DTO 同时控制自动推进、实际文本呈现和 ambience 音量的组合验证见 [ProjectConfigurationCompositionTests](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/test/GalNet.IntegrationTests/ProjectConfigurationCompositionTests.cs)；自定义配置的保存/导出/安装链路另由 Editor 表单与安装测试覆盖。Sample 继续作为三个默认音频 Bus的完整接入示例。
+最小自有分发器执行/恢复见 [ExecutionBoundaryTests](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/test/GalNet.Runtime.Tests/Engine/ExecutionBoundaryTests.cs)。自有 DTO 同时控制自动推进、实际文本呈现和 ambience 音量的组合验证见 [ProjectConfigurationCompositionTests](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/test/GalNet.IntegrationTests/ProjectConfigurationCompositionTests.cs)；自定义配置的保存/导出/安装链路另由 Editor 表单与安装测试覆盖。Sample 继续作为三个默认音频 Bus的完整接入示例。
 
 - 只含自定义 schema/执行的最小内容可编译和运行，缺失执行会明确失败。
 - 正常推进、Choice、阻塞实例自然完成、停止和重新打开不会并发推进或泄漏旧回调。
@@ -113,4 +113,4 @@ CLI 可用 `execute <project> <patch.json>` 修改已声明的 section。例如�
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/new-presentation-layer.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/extensions/new-presentation-layer.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/extensions/new-presentation-layer.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/extensions/new-presentation-layer.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

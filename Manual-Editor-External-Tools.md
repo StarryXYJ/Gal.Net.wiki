@@ -4,7 +4,7 @@ Codex、Claude 等外部工具可以通过 GalNet CLI 读取项目契约和修�
 
 ## 准备 CLI 与 Skill
 
-源码中构建 `src/Editor/GalNet.Editor.Headless/GalNet.Editor.Headless.csproj`，使用生成的可执行文件，或 `dotnet <GalNet.Editor.Headless.dll>`。需要对应的 .NET 10 运行环境。构建/发布目录包含 `README.md` 和 `Skills/galnet-project-authoring/`；将后者提供给所用工具的 Skill 机制。源码入口在 [Skill](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/skills/galnet-project-authoring/SKILL.md)。
+源码中构建 `src/Editor/GalNet.Editor.Headless/GalNet.Editor.Headless.csproj`，使用生成的可执行文件，或 `dotnet <GalNet.Editor.Headless.dll>`。需要对应的 .NET 10 运行环境。构建/发布目录包含 `README.md` 和 `Skills/galnet-project-authoring/`；将后者提供给所用工具的 Skill 机制。源码入口在 [Skill](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/skills/galnet-project-authoring/SKILL.md)。
 
 任务中明确目标游戏项目目录和 CLI 路径。可用 `GALNET_CLI` 环境变量向 Agent 提供路径；它是 Skill 的发现约定，不是 CLI 自身必需的配置。
 
@@ -75,4 +75,4 @@ dry-run 在临时目录验证最终候选，不写项目文件。正式应用重
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/external-tools.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/editor/external-tools.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/editor/external-tools.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/editor/external-tools.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

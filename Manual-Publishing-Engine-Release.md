@@ -10,7 +10,7 @@
 pwsh -NoProfile -File scripts/release/Release.ps1 -Target NuGet -Version 0.1.0-dev.1
 ```
 
-应用使用 [跨平台发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/scripts/ci/README-applications.md) 的 `publish-applications.py` 与 `cross-platform-release.py`；正式流水线见 `.github/workflows/release-build.yml`。分别保留每个宿主/部署方式的锁定还原、发布和封装证据。桌面包采用普通 IL 发布；Editor 的独立 ReadyToRun 配置见 [ReadyToRun](Manual-Publishing-Ready-To-Run)。
+应用使用 [跨平台发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/scripts/ci/README-applications.md) 的 `publish-applications.py` 与 `cross-platform-release.py`；正式流水线见 `.github/workflows/release-build.yml`。分别保留每个宿主/部署方式的锁定还原、发布和封装证据。桌面包采用普通 IL 发布；Editor 的独立 ReadyToRun 配置见 [ReadyToRun](Manual-Publishing-Ready-To-Run)。
 
 应用根包含入口程序、`lib/`、`docs/` 与 `pak/`。契约来自实际目标发布载荷，内容必须使用字节相同的 Core、Builtins、项目契约闭包导出。玩家数据按 projectId 摘要存储在用户 profile，不依赖安装目录或 buildId。
 
@@ -26,9 +26,11 @@ pwsh -NoProfile -File scripts/release/Release.ps1 -Target NuGet -Version 0.1.0-d
 pwsh -File scripts/release/Release.ps1 -Target NuGet -Tag v1.2.3
 ```
 
-Release workflow 监听 master 与版本 tag push；发现候选后调用 `release-build.yml`，同一 tag 串行，已公开版本直接跳过。checkout 固定为 tag commit，并校验精确 tag 与 master 归属。NuGet 消费者校验、Windows/Linux 桌面发布、Android Mono AOT 发布并行执行；每个桌面主机顺序构建自包含与 FrameworkDependent 两种部署，复用原生音频构建和 Linux 私有媒体闭包。发行不重复跑完整 CI 测试，也不再调用旧 Windows Sample 的应用打包链路。
+Release workflow 监听 master 与版本 tag push；发现候选后调用 `release-build.yml`，同一 tag 串行，已公开版本直接跳过。checkout 固定为 tag commit，并校验精确 tag 与 master 归属。NuGet 消费者校验、Windows/Linux 桌面发布及 Android 发布并行执行；Editor 自包含，Sample 使用 Native AOT 和基础视频档。发行不重复跑完整 CI 测试。
 
-公开应用矩阵为：Windows/Linux Editor 各两种部署；Windows/Linux CrossPlatform Sample 的 Developer、Player、Bound 三种模式各两种部署；Android 仅 Bound ARM64 Mono AOT APK。另有每个桌面 RID 一份 Sample 契约 ZIP，共 19 个应用/契约附件。跨平台桌面包当前使用普通 IL 自包含/框架依赖发布，不以旧文件名宣称 R2R。Windows 使用 ZIP，Linux 使用保留权限的 tar.gz。NuGet 仍独立构建并通过外部消费者校验。
+NuGet 候选同时生成同版本的 `GalNet.Templates`，用候选包源安装模板、生成项目并构建 Desktop 消费者。模板验证通过后才封存候选；发布前要求该验证结果与模板包均存在，并在引擎包之后推送模板。公开发布成功后可使用 `dotnet new install GalNet.Templates`；生成项目仍需取得对应版本的引擎包。
+
+公开应用矩阵为：Windows/Linux 各一份自包含 Editor 和包含 GameTestCase 的 Native AOT Sample Demo；Android 一份绑定 GameTestCase 的 ARM64 Native AOT APK，共五个应用附件。三个 Demo 使用基础 VLC 视频档。桌面 Demo 是 Player 模式；Developer、框架依赖版本和独立契约 ZIP 不作为 Release 附件。Windows 使用 ZIP，Linux 使用保留权限的 tar.gz。NuGet 与独立 GameApp 模板构建并通过外部消费者校验；需要自己的游戏时，可按[游戏分发](Manual-Publishing-Game-Distribution)从源码构建。
 
 `cross-platform-release.py` 校验原始载荷、内容/宿主契约身份与归档内容；最终按来源 commit、版本、完整平台/部署矩阵和文件哈希封存 schemaVersion 2 索引，附件缺失或混入其他版本时拒绝发布。publish 下载同一候选的全部平台产物后封存并上传，不重新编译；ZIP/tar.gz/APK/nupkg artifact 不再重复压缩。`workflow_dispatch` 也完成完整矩阵封存，但只上传候选 artifact，不公开发布。
 
@@ -38,7 +40,7 @@ Release workflow 监听 master 与版本 tag push；发现候选后调用 `relea
 pwsh -File scripts/release/Push.ps1 -Index out/release/1.2.3/release-index.json
 ```
 
-Push 先检查索引、全部文件哈希、版本和消费者验收状态；GitHub 目标在创建 draft 前检查 schemaVersion 2 的 19 个跨平台附件名称与数量。旧本地 Windows schemaVersion 1 索引仍使用七 ZIP 门禁。随后创建 GitHub draft，按依赖顺序上传 NuGet、上传附件，再公开 draft，preview 标记 prerelease。每个成功步骤记录在 `push-state.json`，失败时使用原文件和原 journal 恢复；不跳过未知重复版本，不覆盖公开包。NuGet/GitHub 之间没有事务，上传中断可能留下部分公开 NuGet 包。上传脚本本身不会创建或推送 tag。
+Push 先检查索引、全部文件哈希、版本和消费者验收状态；GitHub 目标在创建 draft 前检查 schemaVersion 2 的五个跨平台附件名称与数量。旧本地 Windows schemaVersion 1 索引仍使用七 ZIP 门禁。随后创建 GitHub draft，按依赖顺序上传 NuGet、上传附件，再公开 draft，preview 标记 prerelease。每个成功步骤记录在 `push-state.json`，失败时使用原文件和原 journal 恢复；不跳过未知重复版本，不覆盖公开包。NuGet/GitHub 之间没有事务，上传中断可能留下部分公开 NuGet 包。上传脚本本身不会创建或推送 tag。
 
 ### 可复用的玩家编译模式和游戏绑定
 
@@ -58,7 +60,7 @@ pwsh -File Tools/bind-game.ps1 -Package /path/to/YourGame.galpak -OutputDirector
 
 ## 维护者本地应用入口
 
-使用 `scripts/ci/publish-applications.py` 构建 CrossPlatform 各模式原始载荷，再使用 `scripts/release/cross-platform-release.py` 封装与验证。参数和前置条件见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/scripts/ci/README-applications.md)，完整步骤见 `.github/workflows/release-build.yml`。旧 Avalonia Sample 的 Windows R2R 应用脚本已退役，不再作为维护入口。
+使用 `scripts/ci/publish-applications.py` 构建 CrossPlatform 各模式原始载荷，再使用 `scripts/release/cross-platform-release.py` 封装与验证。参数和前置条件见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/scripts/ci/README-applications.md)，完整步骤见 `.github/workflows/release-build.yml`。旧 Avalonia Sample 的 Windows R2R 应用脚本已退役，不再作为维护入口。
 
 ### SDL3 桌面输入部署
 
@@ -74,4 +76,4 @@ Windows/WSLg 已验证正式适配的虚拟设备、焦点、断连、生命周�
 
 [文档首页](Home) · [上级：构建与发布](Manual-Publishing)
 
-由 [manual/publishing/engine-release.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/publishing/engine-release.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/publishing/engine-release.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/publishing/engine-release.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

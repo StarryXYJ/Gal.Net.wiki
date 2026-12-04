@@ -12,4 +12,4 @@
 
 [文档首页](Home) · [上级：技术规范](Spec)
 
-由 [spec/runtime/README.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/runtime/README.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [spec/runtime/README.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/runtime/README.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

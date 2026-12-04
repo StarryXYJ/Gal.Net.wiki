@@ -47,7 +47,9 @@ Save scope 随存档槽保存和恢复；Player scope 由宿主变量服务独�
 
 存档槽、玩家变量和已读进度的文件写入共用替换工具：每次写入使用同目录下独立临时文件，成功写完并检查取消后替换目标，失败时清理本次临时文件。各服务继续负责自身的锁、数据快照和提交时机；进度 revision 只在替换成功后推进。
 
-文件存档先写入唯一名称的预览图，再原子替换包含该预览文件名的存档记录；提交失败时旧记录和旧预览保持可用，成功后尽力清理旧图。旧存档没有预览文件名时继续读取旧的固定名称 PNG；中断或清理失败可能留下无引用图片，删除存档槽时一并清理。玩家变量文件无法解析时明确报告损坏，不将其当成空配置。
+文件存档先写入唯一名称的预览图，再原子替换包含该预览文件名的存档记录；提交失败时旧记录和旧预览保持可用，成功后尽力清理旧图。槽位文件使用 UTF-8 JSON，必须包含 `PreviewFile`，空字符串表示没有预览。中断或清理失败可能留下无引用图片，删除存档槽时一并清理当前命名格式的预览。玩家变量文件无法解析时明确报告损坏，不将其当成空配置。
+
+列出存档槽时只读取槽位元数据和检查基本快照结构，完整快照在读档时解析。继续游戏按时间由新到旧尝试读取存档槽和恢复检查点，跳过无法解析的快照。
 
 `ReadProgressIndex` 在 Runtime 中维护内存索引与 revision。文件实现 MarkRead 不执行磁盘 I/O，默认每 2 秒批量写入；同一个进度实例串行化 flush/clear，写入期间的新标记保留 dirty 状态。后台失败由 LastPersistenceError 暴露并在下个周期重试。Engine StopAsync 在执行与 continuation 退出后等待 FlushAsync，失败仍发布 Stopped 并向调用者传播；Sample 保存前 flush，销毁进度实例时取消定时器并完成最终提交。强制终止可能丢失自上次成功 flush 以来的标记（正常 I/O 时最多一个周期，持续失败时不保证时间上限）。存档槽恢复不回滚玩家已读进度。
 
@@ -61,4 +63,4 @@ UpdateVariablesAsync 可在同一门内读取独立变量快照并同步计算�
 
 [文档首页](Home) · [上级：运行时规范](Spec-Runtime)
 
-由 [spec/runtime/state-and-save.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/runtime/state-and-save.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [spec/runtime/state-and-save.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/runtime/state-and-save.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

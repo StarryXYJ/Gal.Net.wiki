@@ -20,13 +20,13 @@ Editor.Shared 维护作者数据与服务，GUI 提供面板、输入草稿与�
 
 GUI 的 `IEditorDocumentService`、变量定义服务和 `EditorDockFactory` 由项目 scope 持有。项目打开时加载作者 Graph/Group 一次；Group 以稳定 ID 和独立源路径登记为 `EditorGroupDocument`，项目级 `EditorGroupProjectionStore` 缓存可观察投影。Graph 节点、边、分支项直接引用作者 DTO，Group 页面以 ID 打开，页面关闭只释放订阅，不丢弃未保存内容。`EditorEntryData.Parameters` 保留原始 JSON 值；字符串仅用于控件和既有 CLI 输入适配。变量声明只保存在 Graph 的 playerVariables/saveVariables，settings 不再维护或派生变量副本。文档仓库仅接收项目路径，不消费设置模型或额外项目名称。
 
-Editor 随发行包提供默认契约模板，新建项目不需要用户准备 DLL；留空自定义契约目录时，自动将默认契约复制到项目 `Contracts/`。新项目随后使用同一项目契约加载路径，自定义目录仅供需要自定义 schema 的项目选择。打开已有项目不会用该模板替换缺失或损坏的契约。
+Editor 随发行包提供默认契约。新建项目优先使用显式指定的契约 DLL，其次使用所选 App 契约，最后使用默认契约；仅显式指定的 DLL 复制到项目 `Contracts/`。App 缺少契约时提示并回退，项目记录来源而不复制默认或 App 的 DLL。
 
 Editor 要求显式且唯一的 Entry 根节点，无效图不会被样例图替换或在加载时补节点。旧内嵌游戏预览已移除；旧布局中的游戏预览项作为不可用面板清理。
 
 Editor 内容历史采用项目单栈，不随 Dock/Inspector 焦点切换；设置页首先接入显式草稿提交。GUI 的 `ProjectContentSession` 统一捕获并发布 Graph、Group 与完整设置，以实际内容与保存基线判断 dirty，后续编辑不被异步保存误标为已保存。关闭提供保存全部/放弃未保存内容/取消。作者文件事务的 manifest/备份与周期作者快照位于 `.galnet/editor/`，补偿失败禁止继续写入。Graph 基本操作由项目数据编辑记录承担，页面按文档事件同步投影；Group 创建/删除复用 Working/Saved 结构计划。分支/条目旧记录和完整 Group 草稿继续按后续阶段迁移，见 [Graph 基础编辑](Spec-Editor-Graph)；当前语义及边界见 [Editor 项目历史与保存](Spec-Editor-History-And-Save)。
 
-CLI 只做参数、结果协议和退出码适配；Shared 提供原始查询、无写回校验、定向编译、严格编辑/保存、项目/Group 生命周期服务。原始访问保留未知内容，不依赖 entry DLL；有语义的操作使用项目 Contracts DLL，不回退内置。Editor 的 ProjectSchemaSession、catalog 及文档消费者由项目 scope 持有。不提供项目目录删除功能；最近项目列表仅支持移除记录。当前接口及范围见 [CLI README](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/src/Editor/GalNet.Editor.Headless/README.md)。
+CLI 只做参数、结果协议和退出码适配；Shared 提供原始查询、无写回校验、定向编译、严格编辑/保存、项目/Group 生命周期服务。原始访问保留未知内容，不依赖 entry DLL；有语义的操作使用项目 Contracts DLL，不回退内置。Editor 的 ProjectSchemaSession、catalog 及文档消费者由项目 scope 持有。不提供项目目录删除功能；最近项目列表仅支持移除记录。当前接口及范围见 [CLI README](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/src/Editor/GalNet.Editor.Headless/README.md)。
 
 `EditorAssetManager`、`AssetCatalogService` 与 `GameExportService` 共享 Editor 组合根的 catalog。导出把 Graph/Group 与资源写入基础/剧情 PAK，把内部 JSON 和内置文本分别封装为 game.pak、localization.pak，再将本体装入 `.galpak`；安装目录的 I18n 仅作为外置翻译入口。
 
@@ -42,4 +42,4 @@ Editor 扩展 registry 通过非泛型 `IDockPanelContribution` 和 `IInspectorC
 
 [文档首页](Home) · [上级：技术规范](Spec)
 
-由 [spec/editor/README.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/editor/README.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [spec/editor/README.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/editor/README.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

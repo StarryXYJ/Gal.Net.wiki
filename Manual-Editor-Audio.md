@@ -1,6 +1,6 @@
 # 音频创作与播放
 
-默认宿主使用 `MiniaudioAudioPlaybackHost`，原生设备/解码适配位于 `GalNet.Media.Miniaudio`，跨平台 PCM 混音与 DSP 位于 `GalNet.Media.Audio`。LibVLC 继续服务视频和 Gallery，剧情音频不再通过独立 LibVLC player 输出。
+默认宿主使用 `MiniaudioAudioPlaybackHost`，原生设备/解码适配位于 `GalNet.Media.Miniaudio`，跨平台 PCM 混音与 DSP 位于 `GalNet.Media.Audio`。音乐鉴赏使用独立的 miniaudio 预览，LibVLC 继续服务视频和视频鉴赏。
 
 项目设置的“音频设置”按总线展示：展开总线可以编辑名称、ID、默认增益，并查看和添加它的轨道。轨道展开后显示名称、ID、播放顺序、循环、默认增益和最大声音数；总线归属、队列与溢出策略等放在“进阶设置”。宽窗口采用两列表单，窄窗口改为单列；每个可重置字段保留重置图标。
 
@@ -137,4 +137,4 @@ Timeline 允许 audio.play/stop、audio.seffect.apply/update/stop、audio.mix.se
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/audio.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/editor/audio.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/editor/audio.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/editor/audio.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

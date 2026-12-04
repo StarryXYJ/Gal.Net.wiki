@@ -24,7 +24,7 @@
 GalNet.Editor.Headless localization convert translation.template.json --output ja-JP.json
 ```
 
-输出文件名必须与模板目标语言一致，已存在的文件不会覆盖。命令报告翻译与缺译数量；它只校验模板内的原文及指纹是否一致，无法独立判断原文是否已经在新版本中变更。将输出放入发行游戏的 `pak/I18n/`，重启游戏生效。开发项目或旧内容格式则放在 `I18n/External/`。这两处也继续支持按语言分子目录的旧布局。
+输出文件名必须与模板目标语言一致，已存在的文件不会覆盖。命令报告翻译与缺译数量；它只校验模板内的原文及指纹是否一致，无法独立判断原文是否已经在新版本中变更。将输出放入发行游戏的 `pak/I18n/`，重启游戏生效。开发项目放在 `I18n/External/`。两处均按 `<culture>.json` 命名，每种语言一个文件。
 
 点击导入图标，在弹层选择交换语言后点击“导入预览”，选择模板或平铺 key→string/null JSON。平铺文件使用该交换语言；模板按自身目标语言预览。目标语言必须先添加，且不能是当前开发语言。预览显示当前原文、导入值与状态，勾选要应用的行；未知文本不能选，null 跳过，空字符串须同时选择该行并勾选“允许空字符串清空译文”。模板原文发生变化时预览会提示“原文已变更”，应用不覆盖原文。预览过期时重新打开文件，不能强行覆盖当前值。
 
@@ -52,4 +52,4 @@ public partial class MyLineOptions
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/localization.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/editor/localization.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/editor/localization.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/editor/localization.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

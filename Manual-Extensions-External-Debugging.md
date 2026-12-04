@@ -34,4 +34,4 @@ using var binding = host.AttachRun(adapter);
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/external-debugging.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/extensions/external-debugging.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/extensions/external-debugging.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/extensions/external-debugging.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

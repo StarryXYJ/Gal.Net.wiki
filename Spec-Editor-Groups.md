@@ -2,6 +2,14 @@
 
 Group 页面编辑项目会话中的作者条目，使用项目统一内容历史与 Save All。共享 DTO 表单、场景目标选择、Timeline 对象/事件轨道、关键帧与曲线使用同一作者数据和提交机制。共享控件基础见[Schema 字段表单](Spec-Presentation-Game-View#schema-%E5%AD%97%E6%AE%B5%E8%A1%A8%E5%8D%95)，查询完整性见[场景目标](Spec-Editor-Scene-Targets)。
 
+## Entry 参数预设
+
+Group 条目行和 Inspector 使用同一预设面板，按当前 Entry 类型列出项目的命名参数快照。作者预设存于 `Presets/entries.json`，内置粒子预设存于 `Buildin/Presets/entries.json`；它们不进入发行内容。新增、改名及删除立即以项目文件事务发布并进入内容历史，不保存其他未保存的剧情修改；内置预设可改名和编辑内容，禁止删除。打开中的预设文本有未保存修改时，预设操作拒绝覆盖；历史撤销/重做同样检查文件变化。
+
+加号先提交有效作者输入，成功后立即保存快照并聚焦、全选默认名称。无边框名称输入 Enter 或失焦提交，Escape 恢复名称；删除在右键菜单。应用时替换当前条目的参数，保留类型、条件、Entry 身份与声明排除的字段及场景输出身份；内部 Timeline 的输出与引用作为一组重映射。资源、场景及文本引用保留原值并使用现有检查，不自动修复；已应用条目不随预设变化。
+
+Entry DTO 字段可标记 `[ExcludeFromPreset]`；字段生成器将其传递到 `FieldDescriptor.ExcludeFromPreset`，手写 schema 可使用 `WithPresetExclusion()`。该规则当前应用于 Entry 顶层字段；场景嵌套输出身份另由场景语义处理。
+
 ## 条目字段提交
 
 类型、条件和参数编辑通过项目级意图修改作者数据，再通知投影刷新；Workspace 不再监听 Entry PropertyChanged 补记历史。生成表单直接读取作者 JSON 并提交字段 patch；文本、资源与表达式专属控件按同一契约转换输入，提交后刷新。Parameters 字符串字典只是显示投影，不能通过修改返回字典绕过提交。
@@ -34,9 +42,9 @@ Timeline 参数常态为“打开时间轴”及帧数/FPS/轨道数摘要。点
 
 生成 DTO 的对象字段按展开创建嵌套表单，常用一维数组/List 支持逐元素编辑、添加、删除与上下移动。三层 registry 在嵌套处仍有效；没有专属工厂时，没有 schema、字典、复杂转换器、超过八层或 200 元素的结构使用明确的多行 JSON 回退。成员覆盖与自定义类型工厂优先于显式 EditorId；无覆盖时显式 EditorId 决定常规工厂，不强行展开声明为 JSON 的字段。JSON 使用 Ctrl+Enter 或失焦提交，Escape 恢复未提交输入。
 
-`effect.apply` 在 Group 条目行内只展示 shader `program` 资源选择；Inspector 保留适用的外层字段。选择了 program 时隐藏仅供内置效果工厂使用的 `id`；未指定 program 时显示 `id`。项目 shader 元数据可用时，Inspector 从 `@gal.effect` 参数声明生成数字、布尔、选项、颜色、向量与纹理字段，逐字段提交到原 `parameters` JSON 对象。`vec2`/`float2`、`vec3`/`float3`、`vec4`/`float4` 分别使用固定 2、3、4 个数值输入，提交时整体更新对应向量。选择 shader 后不再显示原始 JSON 参数编辑区；元数据不可用时显示提示。切换 program 只刷新表单，不自动写入默认值或删除旧参数；未知键及未修改成员保留，旧 program 的字段租约在选择或元数据更新后失效。未指定 program 的内置 effect 路径仍使用原参数编辑方式。`preset.speedLines` 与 `preset.impact` 的参数字段也使用同一 shader 元数据与字段控件，编译器接管的 `time`、`speed`、`flicker` 不列为自定义参数。`preset.motion` 的 Transform 与 `transition.reveal` 的 Center 分别使用已有 Transform 与二维向量控件。
+`effect.apply` 在 Group 条目行内只展示 shader `program` 资源选择；Inspector 保留适用的外层字段。Avalonia 呈现器需要 `program`；未指定 `program` 时，Inspector 提供自定义呈现器可用的 `id` 和原始参数编辑。项目 shader 元数据可用时，Inspector 从 `@gal.effect` 参数声明生成数字、布尔、选项、颜色、向量与纹理字段，逐字段提交到原 `parameters` JSON 对象。`vec2`/`float2`、`vec3`/`float3`、`vec4`/`float4` 分别使用固定 2、3、4 个数值输入，提交时整体更新对应向量。选择 shader 后不再显示原始 JSON 参数编辑区；元数据不可用时显示提示。切换 program 只刷新表单，不自动写入默认值或删除旧参数；未知键及未修改成员保留，旧 program 的字段租约在选择或元数据更新后失效。`preset.speedLines` 与 `preset.impact` 的参数字段也使用同一 shader 元数据与字段控件，编译器接管的 `time`、`speed`、`flicker` 不列为自定义参数。`preset.motion` 的 Transform 与 `transition.reveal` 的 Center 分别使用已有 Transform 与二维向量控件。
 
-`preset.shake` 和 `preset.impact` 各使用单个 `handleId`，通过共用场景目标选择器选取前文图层；多个目标由多个预设条目分别表达。仍保留 JSON 字段的明确范围：`video.play` 的跳过时间数组、粒子参数模块，以及没有 shader program 的内置 `effect.apply` 参数。跳过时间数组已有固定结构，可继续做专属列表控件；粒子参数按模块和曲线组织，需要独立的分组表单。其他 Transform、Variants 选择、Flipbook 和 Timeline 已由专属控件处理。
+`preset.shake` 和 `preset.impact` 各使用单个 `handleId`，通过共用场景目标选择器选取前文图层；多个目标由多个预设条目分别表达。仍保留 JSON 字段的明确范围：`video.play` 的跳过时间数组、粒子参数模块，以及自定义呈现器可读取的 `effect.apply` 参数。跳过时间数组已有固定结构，可继续做专属列表控件；粒子参数按模块和曲线组织，需要独立的分组表单。其他 Transform、Variants 选择、Flipbook 和 Timeline 已由专属控件处理。
 
 选中 shader 的 `effect.apply` Inspector 将预览区固定在底部，与上方字段滚动区分离，沿用图片资源 Inspector 的可调整分隔条和折叠预览。预览在 192×192 示例贴图上用当前 `program`、`parameters` 和声明的额外纹理，经游戏使用的 SkSL 编译与纹理效果路径离屏渲染；修改参数、切换 shader 或刷新资源会重新生成，过期生成结果不覆盖新选择。预览图片只属于 Inspector 会话，不写入作者数据或内容历史；shader 无法编译、资源缺失或参数值异常时显示诊断。
 
@@ -187,4 +195,4 @@ Problems 的旧检查结果不再展示为活动问题，自动检查期间显�
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/groups.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/editor/groups.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [spec/editor/groups.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/editor/groups.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

@@ -26,7 +26,7 @@ Dock.Avalonia 承载项目工作区中的文档与工具面板。`EditorDockFact
 | ExternalDebug | 外部玩家调试 |
 | Problems | 项目检查与输入问题导航 |
 
-Inspector 根据活动内容贡献选择详情。旧内嵌 GamePreview 和 UiCustomization 不是当前面板贡献；不可用历史布局项在恢复时按实际校验处理。具体注册和默认标志以[内置贡献](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/src/Editor/GalNet.Editor/Dock/BuiltInDockContributions.cs)为准。
+Inspector 根据活动内容贡献选择详情。旧内嵌 GamePreview 和 UiCustomization 不是当前面板贡献；不可用历史布局项在恢复时按实际校验处理。具体注册和默认标志以[内置贡献](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/src/Editor/GalNet.Editor/Dock/BuiltInDockContributions.cs)为准。
 
 ## 焦点与输入
 
@@ -46,4 +46,4 @@ Inspector 跟随当前文档的激活和焦点，工具面板焦点不应抢走�
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/dock.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/spec/editor/dock.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [spec/editor/dock.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/spec/editor/dock.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。

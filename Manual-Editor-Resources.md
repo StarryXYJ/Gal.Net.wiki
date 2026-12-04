@@ -6,10 +6,11 @@
 
 - 工具栏提供导入、新建、类型筛选和列表视图；搜索覆盖整个项目。
 - 选择资源后在 Inspector 修改属性，下方展开预览；资源 ID 与路径可以选中复制。
+- `Assets/` 保存项目资源，`Buildin/` 保存可查看、编辑和复制的内置资源。固定内置资源及其父目录不能在编辑器内删除、移动或改名。
 - 剧情参数使用资源选择器选择对应类型，先导入资源再填写引用。
 - 移动、复制和删除优先使用 Editor 支持的项目操作，并检查引用与 Problems；不要只移动文件而遗失 `.meta` 身份。
 
-图片差分按[图集手册](Manual-Editor-Image-Variants)配置；演出 shader 与默认用途绑定见[默认视觉库](Manual-Editor-Default-Visuals)。音频预览需要可用的原生媒体后端；能导入资源并不等于目标设备能解码它。
+图片差分按[图集手册](Manual-Editor-Image-Variants)配置；演出 shader 与预设默认资源见[默认视觉库](Manual-Editor-Default-Visuals)。音频预览需要可用的原生媒体后端；能导入资源并不等于目标设备能解码它。
 
 导出按实际依赖收集资源；自定义结构中的隐式引用未必可静态分析，需显式声明依赖。详细限制见[内容打包](Manual-Editor-Content-Packaging)。作者目录、运行资源租约与 PAK 格式分别见[文件操作](Spec-Editor-Project-And-Files)和[资源规范](Spec-Content-Assets)。
 
@@ -23,4 +24,4 @@ ID 留空不加入鉴赏，填写时须为全局唯一正整数，同时用于�
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/resources.md](https://github.com/StarryXYJ/Gal.Net/blob/ca636c59c1b462d33d858e6f5cf796d686c514b6/docs/manual/editor/resources.md) 生成。来源提交 `ca636c59c1b4`；请在主仓库修改正文。
+由 [manual/editor/resources.md](https://github.com/StarryXYJ/Gal.Net/blob/44960dd9d4b9fc8e9a822869fd4e97168ea46a11/docs/manual/editor/resources.md) 生成。来源提交 `44960dd9d4b9`；请在主仓库修改正文。
