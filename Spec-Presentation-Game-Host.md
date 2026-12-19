@@ -52,4 +52,4 @@ Sample 的应用开场由项目 `OpeningSequence` 持有有序页面工厂，页
 
 [文档首页](Home) · [上级：呈现与宿主规范](Spec-Presentation)
 
-由 [spec/presentation/game-host.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/presentation/game-host.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [spec/presentation/game-host.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/spec/presentation/game-host.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

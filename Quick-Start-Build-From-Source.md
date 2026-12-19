@@ -29,4 +29,4 @@ dotnet run --project src/Editor/GalNet.Editor.Headless -- help --json
 
 [文档首页](Home) · [上级：快速开始](Quick-Start)
 
-由 [quick-start/build-from-source.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/quick-start/build-from-source.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [quick-start/build-from-source.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/quick-start/build-from-source.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

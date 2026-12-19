@@ -8,7 +8,7 @@ GalNet 项目分成两层：**内容项目**保存剧情和资源，**应用项�
 | --- | --- |
 | 学习 Editor、写剧情 | 仓库自带 `GameTestCase` 或一个空内容项目 |
 | 给现有内容换一个玩家应用 | `Templates/GameApp` |
-| 修改仓库内 Sample 的页面和组合 | `src/Samples/GalNet.Sample.CrossPlatform/` |
+| 修改 Sample 与模板共用的页面和组合 | `Templates/GameApp/src/GameApp/GalNet.GameApp/GalNet.GameApp/` |
 | 修改引擎、Editor 或 CLI | 仓库源码和[首次源码构建](Quick-Start-Build-From-Source) |
 
 不要把 `GameTestCase/Output/` 当成项目模板：它是编译产物，不是作者源文件。
@@ -30,6 +30,14 @@ dotnet restore src/GameApp/GalNet.GameApp/GalNet.GameApp.Desktop `
 dotnet build src/GameApp/GalNet.GameApp/GalNet.GameApp.Desktop `
   -p:GalNetPackageVersion=<version> --no-restore
 ```
+
+### 默认字体
+
+Sample 和 `Templates/GameApp` 都自带 Noto Sans CJK SC 的 Regular、Bold 两个字重，并在四个平台入口统一调用 `WithDefaultFonts()`。它会先注册 Avalonia 自带的 Inter，再把内置 CJK 字体放在中文回退链的第一位；这样 Browser 不依赖浏览器或操作系统是否提供中文字体，Android 也不会因为系统字体映射差异出现缺字。
+
+两个 OTF 文件合计约 33.4 MB（未压缩，最终包体积取决于平台打包和压缩方式）。字体放在应用项目自己的 `Assets/Fonts` 下，不会因为引用 `GalNet.Avalonia` 而进入核心包。
+
+如果要换成自己的字体，请同时移除或替换应用项目中的 `Assets/Fonts` 字体文件，并把平台入口的 `.WithDefaultFonts()` 换成自定义的 `FontManagerOptions` 注册。只删除字体文件而保留 `WithDefaultFonts()` 会导致运行时找不到资源；Noto 字体随资源附带的 `NotoSansCJK-LICENSE.txt` 也应随替换一起处理。
 
 复制脚本会写入 `template-manifest.json`，记录来源提交、工作区是否有未提交改动和文件哈希。保留模板目录层级；不要复制引擎 C# 源码，也不要把生成的 `bin/`、`obj/` 或 lock 文件带入模板交付。
 
@@ -53,7 +61,7 @@ dotnet new galnet-game -n MyGame --title "我的游戏" -o MyGame
 3. 将最终内容放入应用的 `pak/`，或按[游戏分发](Manual-Publishing-Game-Distribution)合包。
 4. 先在 Headless 验证剧情逻辑，再在 Desktop 验证页面、输入、音视频、存档和正常退出。
 
-应用契约、项目契约和默认契约不是同一个东西；只要契约来源发生变化，就重新打开项目并重新导出内容。不要用“版本号相同”替代实际契约闭包检查。
+应用契约、项目契约和默认契约不是同一个东西；只要契约来源发生变化，就重新打开项目，让 Editor 重新读取 Entry 注册并重新导出内容。不要只凭程序集版本号推断 Entry schema 相同。
 
 ## 推荐开发流程
 
@@ -76,4 +84,4 @@ dotnet new galnet-game -n MyGame --title "我的游戏" -o MyGame
 
 [文档首页](Home) · [上级：快速开始](Quick-Start)
 
-由 [quick-start/project-template.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/quick-start/project-template.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [quick-start/project-template.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/quick-start/project-template.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

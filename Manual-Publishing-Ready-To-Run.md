@@ -20,15 +20,10 @@ dotnet restore src/Editor/GalNet.Editor/GalNet.Editor.csproj -r win-x64 -p:Publi
 
 日常发布和 CI 使用 locked restore；解锁只用于有意更新上述锁文件。Restore 输出仍隔离在命名配置的 `obj` 路径中。配置不关闭仓库的 CI 锁定策略。
 
-## 契约字节身份
-
-ReadyToRun 会改写参与转换的 DLL，不能直接把转换后的 DLL 当作原契约。Directory.Build.targets 在 PublishReadyToRun=true 时排除 GalNet.Core.dll、GalNet.Contracts.Builtins.dll、GalNet.Project.Contracts.dll，保留固定契约入口及编译闭包的 IL 字节身份。项目契约和 App 调试匹配规则不放宽。
-
-
-CrossPlatform Sample 使用普通 Desktop 发布配置，见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/scripts/ci/README-applications.md)。旧 Sample 的性能数据仅保留在 features/F-20261025-01-cpu-startup-benchmark/runtime-profile.md，不代表当前宿主。
+CrossPlatform Sample 使用普通 Desktop 发布配置，见 [应用发布矩阵](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/scripts/ci/README-applications.md)。旧 Sample 的性能数据仅保留在 features/F-20261025-01-cpu-startup-benchmark/runtime-profile.md，不代表当前宿主。
 
 ---
 
 [文档首页](Home) · [上级：构建与发布](Manual-Publishing)
 
-由 [manual/publishing/ready-to-run.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/publishing/ready-to-run.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [manual/publishing/ready-to-run.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/manual/publishing/ready-to-run.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

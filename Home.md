@@ -1,6 +1,6 @@
 # GalNet 文档
 
-GalNet 是一个用 .NET 制作视觉小说的引擎、Editor 和跨平台玩家应用。这里的文档按“先完成任务，再查阅细节”组织；如果你只是第一次接触项目，不需要先阅读架构规范。
+GalNet 是一个用 .NET 制作视觉小说的引擎、Editor 和跨平台玩家应用。内容项目、编辑器、运行时和应用宿主分层维护，文档也按相同边界组织。这里先给出能完成任务的入口，再提供操作手册和当前实现规范。
 
 文档随源码版本维护。页面中的“已验证”只表示对应源码、平台和测试范围，不代表所有平台或旧发行包都具备同样能力。
 
@@ -18,9 +18,22 @@ GalNet 是一个用 .NET 制作视觉小说的引擎、Editor 和跨平台玩家
 
 GalNet 的“游戏内容”和“游戏应用”是两个可以独立迭代的项目：
 
-- 内容项目保存 Graph、Group、资源、文本和项目契约；Editor 或 Headless CLI 负责检查、编译和导出。
+- 内容项目保存 Graph、Group、资源、文本和项目契约；Editor 或 Headless CLI 加载契约 DLL 读取 Entry schema，再负责检查、编译和导出。
 - 应用项目提供窗口、页面、媒体后端、玩家设置和平台入口；`Templates/GameApp` 是面向独立产品的起点。
-- 引擎包提供运行时、Editor 服务和跨平台宿主。内容项目、应用项目和实际运行时必须使用可加载且相匹配的契约闭包。
+- 引擎包提供运行时、Editor 服务和跨平台宿主。内容包不保存契约 DLL 身份；目标应用提供实际的 Entry 执行实现。
+
+## 能力边界
+
+| 方向 | 当前文档入口 | 说明 |
+| --- | --- | --- |
+| 剧情创作 | [Editor 使用](Manual-Editor) | 节点图、Group、资源、变量、角色、演出和本地化 |
+| 无 GUI 自动化 | [使用 Headless](Quick-Start-Headless) | 检查、查询、编辑、编译和导出 |
+| 默认玩家 | [Sample 使用](Manual-Sample) | 游戏页面、输入、设置、存档、历史和 Gallery |
+| 自定义应用 | [Sample 与宿主扩展](Manual-Extensions) | 页面、主题、契约、媒体后端和平台入口 |
+| 发布与验证 | [构建与发布](Manual-Publishing) | 内容合包、应用矩阵、ReadyToRun 和 NativeAOT |
+| 当前实现事实 | [技术规范](Spec) | 文件格式、生命周期、运行时和 Editor 契约 |
+
+平台能力以实际验证为准。Windows x64 和 Linux x64 已有独立运行证据，Android 已有打包、NativeAOT、媒体载荷和 ELF 对齐检查。macOS、iOS 和 Browser 的工程接入存在，但实机、签名、浏览器媒体能力和发行验收需要单独完成，集中记录在[平台支持与验证范围](Manual-Sample-Platform-Support)。
 
 ## 推荐路径
 
@@ -59,7 +72,7 @@ pwsh -NoProfile -File scripts/ci/Invoke-CI.ps1 -Stage BuildTest
 
 这个入口执行匹配配置的锁定还原、构建和串行测试。详细的本地 CI、格式检查、覆盖率和输出位置见[构建、测试与本地 CI](Manual-Development-Build-And-Test)。文档正文只在 `docs/` 维护，Wiki 由[同步工具](Manual-Development-Documentation)生成。
 
-GalNet 采用 [MIT License](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/LICENSE) 发布。平台支持、已验证范围和未完成项见[平台支持](Manual-Sample-Platform-Support)。
+GalNet 采用 [MIT License](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/LICENSE) 发布。平台支持、已验证范围和未完成项见[平台支持](Manual-Sample-Platform-Support)。
 
 <!-- navigation:start -->
 - [快速开始](Quick-Start)
@@ -141,4 +154,4 @@ GalNet 采用 [MIT License](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee784
 
 [文档首页](Home)
 
-由 [README.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/README.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [README.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/README.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

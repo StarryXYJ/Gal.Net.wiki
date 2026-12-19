@@ -53,4 +53,4 @@ Group 检查器还提供剧情包名 `storyPackage`，空值表示本体，同�
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/graph.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/editor/graph.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [spec/editor/graph.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/spec/editor/graph.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

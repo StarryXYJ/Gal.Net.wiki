@@ -81,4 +81,4 @@ Assets 文件面板可从当前或选中的图片目录创建 `.variants`，使�
 
 [文档首页](Home) · [上级：Editor 技术规范](Spec-Editor)
 
-由 [spec/editor/project-and-files.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/spec/editor/project-and-files.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [spec/editor/project-and-files.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/spec/editor/project-and-files.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

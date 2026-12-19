@@ -28,7 +28,7 @@ dotnet run --project src/Editor/GalNet.Editor.Headless -- help --search group --
 | 批量修改项目 | `execute <project> <json-file|->` | 是，先 dry-run |
 | 创建项目 | `project create <directory>` | 创建新目录 |
 
-完整参数、必填字段和当前支持范围以 `help --json` 为准。项目创建、查询和编辑的详细说明也保留在 [Headless CLI README](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/src/Editor/GalNet.Editor.Headless/README.md)。
+完整参数、必填字段和当前支持范围以 `help --json` 为准。项目创建、查询和编辑的详细说明也保留在 [Headless CLI README](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/src/Editor/GalNet.Editor.Headless/README.md)。
 
 ## 一个可重复的内容流水线
 
@@ -67,4 +67,4 @@ dotnet run --project src/Samples/GalNet.Sample.Headless -- output/game-build --p
 
 [文档首页](Home) · [上级：项目开发](Manual-Development)
 
-由 [manual/development/cli.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/development/cli.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [manual/development/cli.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/manual/development/cli.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

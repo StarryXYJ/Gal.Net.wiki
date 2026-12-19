@@ -137,4 +137,4 @@ Timeline 允许 audio.play/stop、audio.seffect.apply/update/stop、audio.mix.se
 
 [文档首页](Home) · [上级：Editor 使用](Manual-Editor)
 
-由 [manual/editor/audio.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/editor/audio.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [manual/editor/audio.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/manual/editor/audio.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

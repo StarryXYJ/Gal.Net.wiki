@@ -33,4 +33,4 @@ Editor 的“导出游戏”可以生成完整 `.galpak` 或内容目录。把�
 
 [文档首页](Home) · [上级：快速开始](Quick-Start)
 
-由 [quick-start/first-project.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/quick-start/first-project.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [quick-start/first-project.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/quick-start/first-project.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

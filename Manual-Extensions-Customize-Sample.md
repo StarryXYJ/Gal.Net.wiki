@@ -20,9 +20,9 @@ OncePerProfile 使用 profile 下 `opening-pages.txt` 保存已处理 ID，展�
 
 ## 项目页面与宿主
 
-`GalNet.Sample.CrossPlatform` 是正式维护的示例，共享主项目通过 `SampleCustomization` 注册页面、文案、契约和执行模块，Desktop/Android/iOS 项目提供平台入口。旧 Avalonia 桌面示例已退出版本控制，本机副本位于 Git 忽略的 `local-only/`，不再维护。
+`GalNet.Sample.CrossPlatform` 是仓库示例，直接编译 `Templates/GameApp/src/GameApp/GalNet.GameApp/GalNet.GameApp/` 的应用主体源码和资源。主体的 `SampleCustomization` 注册页面与内置执行模块；Sample 的 `SampleExtensions.cs` 注册自定义截图执行模块和调试策略。项目引用各自的契约，Desktop/Android/iOS 项目提供平台入口。
 
-全部应用页面及其 VM 已位于主项目的 `Views/` 和 `ViewModels/`。改标题菜单编辑 `Views/TitlePage.axaml`；改开始/继续前的业务编辑 `ViewModels/TitlePageViewModel.cs`；改工具栏和承载布局编辑 `Views/GamePage.axaml`。设置、存读档、鉴赏及其详情同样直接编辑对应页面与 VM。语言、退出/返回确认及音乐公告布局在项目的 `LanguageSelectionView.axaml`、`PlayerView.axaml`；截图布局在 `ScreenshotDialog.axaml`。
+全部应用页面及其 VM 位于 Template 主项目的 `Views/` 和 `ViewModels/`，Sample 直接使用这些源码。改标题菜单编辑 `Views/TitlePage.axaml`；改开始/继续前的业务编辑 `ViewModels/TitlePageViewModel.cs`；改工具栏和承载布局编辑 `Views/GamePage.axaml`。设置、存读档、鉴赏及其详情同样直接编辑对应页面与 VM。语言、退出/返回确认及音乐公告布局在项目的 `LanguageSelectionView.axaml`、`PlayerView.axaml`；截图布局在 `ScreenshotDialog.axaml`。
 
 项目 VM 组合内置状态：播放通过 `GamePresentationState`，存档行通过 `SaveSlotCollection`，鉴赏预览与播放通过 `GalleryThumbnailCollection`、`GalleryAudioState`、`GalleryVideoState`、`GalleryImageState`、`GalleryScenePlayback`。项目决定页面路由，内置状态负责取消、媒体及 Bitmap 释放。无需派生旧默认页面 VM或复制播放与资源管理逻辑。
 
@@ -70,13 +70,13 @@ dotnet build src/Samples/GalNet.Sample.CrossPlatform/GalNet.Sample.CrossPlatform
 
 ## 推荐改造顺序
 
-从源码建立独立产品时，在仓库根执行 `python scripts/samples/export-template.py --output C:/work/MyGame`，选择尚不存在的输出目录。脚本复制独立维护的 `Templates/GameApp` 和必要构建附件，并记录文件来源与哈希；Sample 保留自定义契约演示，GameApp 使用默认契约。
+从源码建立独立产品时，在仓库根执行 `python scripts/samples/export-template.py --output C:/work/MyGame`，选择尚不存在的输出目录。脚本复制作为共享应用源码的 `Templates/GameApp`、引擎的 miniaudio 原生源码和必要构建附件，并记录文件来源与哈希；Sample 保留自定义契约演示，GameApp 使用默认契约。
 
 进入输出目录，配置可取得所选 GalNet 版本的 NuGet 源，再按根 README 在 restore/build/publish 时传入 `-p:GalNetPackageVersion=<version>`。模板使用同版本的引擎包及 `GalNet.DefaultProjectContracts`。保留交付目录层级以复用 Import、资源和 native 相对路径。模板不附游戏内容，也不负责自动升级合并；也可使用 `dotnet new galnet-game -n MyGame` 生成并重命名项目。
 
 只改标题按钮通常只需修改一份 XAML；新增行为再修改对应 VM。新增普通页面需要 View/XAML、VM、组合映射和调用入口。换配色修改 `SampleCustomization.PlayerPalette`，单按钮完全自定义可直接写局部 `ControlTheme`。修改这些文件不会要求复制播放、取消、媒体或存档机制。
 
-创建游戏项目时的契约优先级、App 工程来源和 `Contracts/` 复制边界见[Editor 创作工作区](Manual-Editor-Projects-And-Workspace#%E9%A1%B9%E7%9B%AE%E5%A5%91%E7%BA%A6%E6%9D%A5%E6%BA%90)；定制宿主只需保证最终应用能加载项目导出所记录的契约闭包。程序集字节不同不会单独判为不兼容，实际契约或运行错误仍需处理。
+创建游戏项目时的契约优先级、App 工程来源和 `Contracts/` 复制边界见[Editor 创作工作区](Manual-Editor-Projects-And-Workspace#%E9%A1%B9%E7%9B%AE%E5%A5%91%E7%BA%A6%E6%9D%A5%E6%BA%90)。契约 DLL 供 Editor 读取 schema；游戏内容包不保留契约文件清单，定制宿主通过自己的程序集注册执行模块。内容与运行实现的语义兼容仍需用目标 App 实际运行验证。
 
 1. **建立项目契约。** 复制或引用 `GalNet.Sample.Contracts`，在 `ProjectSchemas.Modules` 中列出项目允许的 `IEntryModule`。构建后用 `scripts/contracts/build-project-contracts.ps1` 部署到内容项目的 `Contracts/`。CLI/Editor 与玩家必须消费同一契约集合。
 2. **配置运行组合。** 在共享主项目的 `SampleCustomization` 中配置 catalog、执行模块、资源/玩家存储、音频 host 和项目启动策略。把项目专属 primitive 注册在组合入口，不为一条业务能力修改通用 Session 或关闭链。
@@ -90,7 +90,7 @@ dotnet build src/Samples/GalNet.Sample.CrossPlatform/GalNet.Sample.CrossPlatform
 - 项目实际使用的页面已注册，`GamePage` 布局可在目标分辨率和输入方式下工作。
 - 退出、切换项目和读档均由会话链路释放旧的 presentation、媒体与资源。
 
-配色和字体入口见[Themes README](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/src/Presentation/GalNet.Avalonia.Themes/README.md)；运行与页面的精确约束见[Avalonia 游戏页面规范](Spec-Presentation-Game-View)。
+配色和字体入口见[Themes README](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/src/Presentation/GalNet.Avalonia.Themes/README.md)；运行与页面的精确约束见[Avalonia 游戏页面规范](Spec-Presentation-Game-View)。
 
 
 通用文本卡与音乐公告共用 `PlayerSurface.TextCards`。App 在 PlayerView 的 `TextCardTheme.default/music/location/chapter` 中定制 ContentControl 模板；可以增加任意 `TextCardTheme.<styleName>`，缺失时回退 default。构造 PlayerView 后可设置 `TextCards.ResolveStyle` 返回各样式的入场、停留、退场时长和移动距离。根容器需保留 PlayerRoot 名称，内置表面在系统确认层前放入文本卡及透明遮罩面。剧情原语与九宫格位置见[默认视觉库](Manual-Editor-Default-Visuals#%E9%80%9A%E7%94%A8%E6%96%87%E6%9C%AC%E5%8D%A1)。
@@ -99,4 +99,4 @@ dotnet build src/Samples/GalNet.Sample.CrossPlatform/GalNet.Sample.CrossPlatform
 
 [文档首页](Home) · [上级：Sample 与宿主扩展](Manual-Extensions)
 
-由 [manual/extensions/customize-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/manual/extensions/customize-sample.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [manual/extensions/customize-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/manual/extensions/customize-sample.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。

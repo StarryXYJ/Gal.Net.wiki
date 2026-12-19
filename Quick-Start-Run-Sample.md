@@ -12,6 +12,8 @@ pwsh -NoProfile -File scripts/samples/run-cross-platform-sample.ps1
 
 如果只想验证剧情逻辑、不需要窗口，改用[使用 Headless](Quick-Start-Headless)。
 
+Sample 默认内置 Noto Sans CJK SC 的 Regular 和 Bold 字体，合计约 33.4 MB。字体会在 Desktop、Android、iOS 和 Browser 入口统一注册，因此中文显示不依赖目标设备或浏览器的系统字体；Browser 尤其不能假设英文之外的系统字体可用。
+
 常用参数：
 
 ```powershell
@@ -48,4 +50,4 @@ pwsh -NoProfile -File scripts/samples/run-cross-platform-sample.ps1 -Profile C:/
 
 [文档首页](Home) · [上级：快速开始](Quick-Start)
 
-由 [quick-start/run-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/10a47ee78480a3662d47b7d66d0d4e7cbb7f2122/docs/quick-start/run-sample.md) 生成。来源提交 `10a47ee78480`；请在主仓库修改正文。
+由 [quick-start/run-sample.md](https://github.com/StarryXYJ/Gal.Net/blob/c527224729014225fd7e4de8afb5d26c90459e65/docs/quick-start/run-sample.md) 生成。来源提交 `c52722472901`；请在主仓库修改正文。
